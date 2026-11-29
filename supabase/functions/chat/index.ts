@@ -66,6 +66,7 @@ Deno.serve(async (req) => {
     const apiKey = Deno.env.get("LOVABLE_API_KEY");
     const bionicApiKey = Deno.env.get("BIONIC_API_KEY")?.trim();
     const bionicBaseUrl = Deno.env.get("BIONIC_BASE_URL")?.trim()?.replace(/\/+$/, "");
+    const bionicModel = Deno.env.get("BIONIC_MODEL_ID")?.trim() || BIONIC_MODEL;
     const hasBionicBackup = Boolean(bionicApiKey && bionicBaseUrl);
 
     if (!apiKey && !hasBionicBackup) {
@@ -121,7 +122,7 @@ Deno.serve(async (req) => {
         apiKey: bionicApiKey!,
       });
       const bionicResult = streamText({
-        model: bionic.chat(BIONIC_MODEL),
+        model: bionic.chat(bionicModel),
         system: SYSTEM_PROMPT + YOUTUBE_SYSTEM_NOTE,
         messages: modelMessages,
         stopWhen: stepCountIs(10),
