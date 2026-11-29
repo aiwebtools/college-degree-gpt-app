@@ -9,7 +9,28 @@ export interface PublicLesson {
 }
 
 // Add only owner-approved, public PDF files. Student chat histories stay private.
-export const publicLessons: PublicLesson[] = [];
+export const publicLessons: PublicLesson[] = [
+  {
+    id: 'stanford-psych-1-intro-psychology',
+    title: 'Course 1: Introduction to Psychology (PSYCH 1 Equivalent)',
+    subject: 'Psychology',
+    kind: 'Course',
+    description:
+      'Free non-accredited self-study course modeled on Stanford University BA Psychology (PSYCH 1). 6 full modules with worked examples, illustrations, and verified YouTube lectures.',
+    tags: [
+      'psychology',
+      'stanford',
+      'psych 1',
+      'intro to psychology',
+      'neuroscience',
+      'memory',
+      'social psychology',
+      'clinical psychology',
+      'free college',
+    ],
+    pdfPath: '/downloads/psychology/stanford-psych-1-introduction-to-psychology.pdf',
+  },
+];
 
 export function searchPublicLessons(lessons: PublicLesson[], query: string): PublicLesson[] {
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);

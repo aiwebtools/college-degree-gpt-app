@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { searchPublicLessons } from './publicLessons';
+import { publicLessons, searchPublicLessons } from './publicLessons';
 
 const lessons = [
   { id: 'business', title: 'Business Administration', subject: 'Business', kind: 'Degree', description: 'AI-generated lessons for self-learning', tags: ['management', 'finance'], pdfPath: '/lessons/business.pdf' },
@@ -17,5 +17,10 @@ describe('public lesson search', () => {
   test('returns all free lessons for an empty search and none for an unknown subject', () => {
     expect(searchPublicLessons(lessons, '')).toHaveLength(2);
     expect(searchPublicLessons(lessons, 'astrophysics')).toHaveLength(0);
+  });
+  test('includes Course 1 Introduction to Psychology in the live public catalog', () => {
+    const matches = searchPublicLessons(publicLessons, 'psychology stanford');
+    expect(matches.map((lesson) => lesson.id)).toContain('stanford-psych-1-intro-psychology');
+    expect(matches[0].pdfPath).toBe('/downloads/psychology/stanford-psych-1-introduction-to-psychology.pdf');
   });
 });

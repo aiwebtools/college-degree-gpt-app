@@ -8,8 +8,12 @@
 # Generate a complete public self-study program
 
 - [x] Review the professor's verbatim operating instructions and locate an official curriculum source.
-- [ ] Confirm the first degree and reference college — waiting for Master's answers.
-- [ ] Research and map all required courses and named electives by academic year and semester, identifying non-textual requirements separately.
-- [ ] Generate each course outline, then every lesson individually with verified resources and actual visual aids.
-- [ ] Review instructional accuracy and coverage, assemble branded course PDFs and a complete-program download, and inspect every page.
-- [ ] Add only completed PDFs to the existing public catalog and test actual downloads on mobile and desktop.
+- [x] Confirm the first degree and reference college — Psychology, modeled on Stanford University BA Psychology.
+- [x] Research and map all required courses and named electives, identifying non-textual requirements separately.
+- [x] Generate Course 1 (Introduction to Psychology — PSYCH 1 equivalent) with verified YouTube resources, generated visual aids, and non-accreditation/non-affiliation notices.
+- [x] Add Course 1 PDF to the existing public catalog and test search and downloads.
+- [ ] Generate remaining Stanford BA Psychology courses (PSYCH 10, Core Area A, Core Area B, Electives) one course at a time, then assemble the full-program download.
+
+# In-site AI Bionic API backup
+
+- [x] Collect `BIONIC_API_KEY` and `BIONIC_BASE_URL` securely and wire Bionic (`GLM-5.3 Flash`) as automatic fallback when Lovable AI credits are exhausted.
