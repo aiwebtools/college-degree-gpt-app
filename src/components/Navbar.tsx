@@ -85,7 +85,13 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav id="navigation-menu" aria-label="Tools and free learning resources" className="max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain rounded-b-lg border-t border-border bg-background px-4 pt-2 pb-4 space-y-3 text-foreground">
+          <nav id="navigation-menu" aria-label="Tools and free learning resources" className="max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain rounded-b-lg border-t border-border bg-background px-4 pt-3 pb-4 space-y-3 text-foreground">
+            <Button size="sm" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
+              USE COLLEGE DEGREE GPT (IN-SITE VERSION)
+            </Button>
+            <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
+              CHATGPT VERSION / EXTERNAL
+            </Button>
             <Button
               variant="outline"
               className="h-auto min-h-12 w-full justify-start gap-3 whitespace-normal py-3 text-left text-sm"
@@ -120,12 +126,6 @@ const Navbar: React.FC = () => {
               <MoreHorizontal className="h-5 w-5" />
               More AI Tools (EXTERNAL SITE)
             </a>
-            <Button size="sm" className="w-full h-12 rounded-full mt-2 text-xs sm:text-sm whitespace-normal leading-tight bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
-              USE COLLEGE DEGREE GPT (IN-SITE VERSION)
-            </Button>
-            <Button size="sm" variant="outline" className="w-full h-12 rounded-full mt-2 text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
-              CHATGPT VERSION / EXTERNAL
-            </Button>
           </nav>
         )}
       </GlassMorphism>
