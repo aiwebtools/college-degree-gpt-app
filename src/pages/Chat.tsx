@@ -1,9 +1,7 @@
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport, type UIMessage } from "ai";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { supabase } from "@/integrations/supabase/client";
 import PageMeta from "@/components/PageMeta";
 import { Button } from "@/components/ui/button";
@@ -18,8 +16,8 @@ import {
   ArrowLeft,
   Menu,
   X,
-  Play,
-  Pause,
+  Volume2,
+  VolumeX,
   Sparkles,
   ArrowDown,
   Copy,
@@ -33,6 +31,8 @@ import {
   MicOff,
 } from "lucide-react";
 import { useVoiceInput } from "@/hooks/useVoiceInput";
+import { useLessonVoice } from "@/hooks/useLessonVoice";
+import { LessonMessage } from "@/components/LessonMessage";
 import type { Session } from "@supabase/supabase-js";
 import { createTimePortalEffect } from "@/utils/timeEffects";
 
@@ -54,42 +54,6 @@ const isCreditFallbackError = (message: string) => {
 const stripCreditPrefix = (message: string) =>
   message.replace(/^credits_exhausted:\s*/i, "").trim();
 
-const markdownComponents = {
-  a: ({ node, ...props }: any) => (
-    <a {...props} target="_blank" rel="noopener noreferrer" className="text-primary underline hover:opacity-80 break-all" />
-  ),
-};
-
-// Memoized so typing in the box doesn't re-render every lesson (that caused the lag).
-const MarkdownBlock = memo(({ text }: { text: string }) => (
-  <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
-    {text}
-  </ReactMarkdown>
-));
-
-const cleanForSpeech = (t: string) =>
-  t
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/[#*_`>|~]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-const splitForSpeech = (t: string) => {
-  const sentences = t.match(/[^.!?]+[.!?]+|\S[^.!?]*$/g) ?? [t];
-  const chunks: string[] = [];
-  let cur = "";
-  for (const s of sentences) {
-    const limit = chunks.length === 0 ? 220 : 900;
-    if (cur && (cur + s).length > limit) { chunks.push(cur.trim()); cur = ""; }
-    cur += s;
-  }
-  if (cur.trim()) chunks.push(cur.trim());
-  return chunks.slice(0, 12);
-};
-
 export default function Chat() {
   const { threadId } = useParams<{ threadId?: string }>();
   const navigate = useNavigate();
@@ -97,6 +61,8 @@ export default function Chat() {
   const [threads, setThreads] = useState<Thread[]>([]);
   const [initialMessages, setInitialMessages] = useState<UIMessage[] | null>(null);
   const [loadingThread, setLoadingThread] = useState(true);
+  const [loadedThreadId, setLoadedThreadId] = useState<string | null>(null);
+  const creatingThreadRef = useRef(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   // --- Auth gate ---
@@ -145,25 +111,29 @@ export default function Chat() {
 
   useEffect(() => {
     if (!session) return;
-    loadThreads().then((list) => {
-      if (!threadId) {
-        if (list && list.length > 0) navigate(`/chat/${list[0].id}`, { replace: true });
-        else void createThread();
-      }
+    let cancelled = false;
+    loadThreads().then(() => {
+      if (!cancelled && !threadId) void createThread();
     });
+    return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session]);
+  }, [session?.user.id, threadId]);
 
   const createThread = async () => {
-    if (!session) return;
-    const { data, error } = await supabase
-      .from("threads")
-      .insert({ user_id: session.user.id, title: "New conversation" })
-      .select("id,title,updated_at")
-      .single();
-    if (error) return toast.error(error.message);
-    setThreads((prev) => [data, ...prev]);
-    navigate(`/chat/${data.id}`);
+    if (!session || creatingThreadRef.current) return;
+    creatingThreadRef.current = true;
+    try {
+      const { data, error } = await supabase
+        .from("threads")
+        .insert({ user_id: session.user.id, title: "New conversation" })
+        .select("id,title,updated_at")
+        .single();
+      if (error) return toast.error(error.message);
+      setThreads((prev) => [data, ...prev]);
+      navigate(`/chat/${data.id}`, { replace: !threadId });
+    } finally {
+      creatingThreadRef.current = false;
+    }
   };
 
   const deleteThread = async (id: string) => {
@@ -180,6 +150,7 @@ export default function Chat() {
   // --- Load messages for active thread ---
   useEffect(() => {
     if (!threadId || !session) return;
+    let cancelled = false;
     setLoadingThread(true);
     setInitialMessages(null);
     (async () => {
@@ -198,6 +169,7 @@ export default function Chat() {
         all.push(...(res.data ?? []));
         if (!res.data || res.data.length < PAGE) break;
       }
+      if (cancelled) return;
       if (error) {
         toast.error(error.message);
         setInitialMessages([]);
@@ -210,9 +182,11 @@ export default function Chat() {
           })),
         );
       }
+      setLoadedThreadId(threadId);
       setLoadingThread(false);
     })();
-  }, [threadId, session]);
+    return () => { cancelled = true; };
+  }, [threadId, session?.user.id]);
 
   const signOut = async () => {
     await supabase.auth.signOut();
@@ -337,15 +311,15 @@ export default function Chat() {
           </button>
         </div>
 
-        {threadId && !loadingThread && initialMessages ? (
+        {threadId && loadedThreadId === threadId && session && !loadingThread && initialMessages ? (
           <ChatWindow
             key={threadId}
             threadId={threadId}
-            userId={session!.user.id}
+            userId={session.user.id}
             initialMessages={initialMessages}
             onFirstUserMessage={async (text) => {
               const title = text.slice(0, 60);
-              await supabase.from("threads").update({ title }).eq("id", threadId);
+              await supabase.from("threads").update({ title, updated_at: new Date().toISOString() }).eq("id", threadId);
               setThreads((prev) =>
                 prev.map((t) => (t.id === threadId ? { ...t, title } : t)),
               );
@@ -387,6 +361,10 @@ function ChatWindow({
 }) {
   const [input, setInput] = useState("");
   const voice = useVoiceInput((t) => setInput((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t)));
+  const lessonVoice = useLessonVoice();
+  const [autoRead, setAutoRead] = useState(true);
+  const readNextReplyRef = useRef(false);
+  const autoReadIdRef = useRef<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [atBottom, setAtBottom] = useState(true);
@@ -420,6 +398,7 @@ function ChatWindow({
 
   const { messages, sendMessage, status, error, stop } = useChat({
     id: threadId,
+    experimental_throttle: 80,
     messages: initialMessages,
     transport,
     onError: (e) => {
@@ -471,11 +450,12 @@ function ChatWindow({
 
   // Persist new messages once they finish streaming
   useEffect(() => {
-    if (status === "streaming" || status === "submitted") return;
     (async () => {
       for (const m of messages) {
         if (persistedIdsRef.current.has(m.id)) continue;
         if (m.role !== "user" && m.role !== "assistant") continue;
+        if (m.role === "assistant" && (status === "streaming" || status === "submitted")) continue;
+        persistedIdsRef.current.add(m.id);
         const { error: insErr } = await supabase.from("messages").insert({
           thread_id: threadId,
           user_id: userId,
@@ -483,7 +463,9 @@ function ChatWindow({
           parts: m.parts as never,
         });
         if (insErr) {
+          persistedIdsRef.current.delete(m.id);
           console.error("persist message failed", insErr);
+          toast.error("This message could not be saved. Keep this class open and download a copy.");
           continue;
         }
         persistedIdsRef.current.add(m.id);
@@ -494,6 +476,10 @@ function ChatWindow({
   const send = async (raw: string) => {
     const text = raw.trim();
     if (!text || isLoading) return;
+    lessonVoice.stop();
+    readNextReplyRef.current = autoRead;
+    autoReadIdRef.current = null;
+    if (autoRead) lessonVoice.unlock();
     setCreditFallbackMessage(null);
     setInput("");
     setAtBottom(true);
@@ -509,7 +495,7 @@ function ChatWindow({
     await send(input);
   };
 
-  const copyMessage = async (id: string, text: string) => {
+  const copyMessage = useCallback(async (id: string, text: string) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedId(id);
@@ -517,77 +503,38 @@ function ChatWindow({
     } catch {
       toast.error("Couldn't copy");
     }
-  };
+  }, []);
 
-  const [speakingId, setSpeakingId] = useState<string | null>(null);
-  const [loadingVoiceId, setLoadingVoiceId] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const voiceRunRef = useRef(0);
+  const latestMessage = messages[messages.length - 1];
+  const latestAssistantText = latestMessage?.role === "assistant"
+    ? latestMessage.parts.map((part) => part.type === "text" ? part.text : "").join("\n\n")
+    : "";
 
-  const stopVoice = () => {
-    voiceRunRef.current++;
-    audioRef.current?.pause();
-    audioRef.current = null;
-  };
-
-  const fetchVoiceChunk = async (text: string) => {
-    const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/tts`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      },
-      body: JSON.stringify({ text, voice: "onyx" }),
-    });
-    if (!res.ok) throw new Error((await res.text()) || `TTS failed (${res.status})`);
-    return URL.createObjectURL(await res.blob());
-  };
-
-  const speakMessage = async (id: string, text: string) => {
-    const wasSpeaking = speakingId === id || loadingVoiceId === id;
-    stopVoice();
-    if (wasSpeaking) {
-      setSpeakingId(null);
-      setLoadingVoiceId(null);
-      return;
-    }
-    const run = voiceRunRef.current;
-    // Small first piece so the professor starts talking quickly; next pieces load while he speaks.
-    const chunks = splitForSpeech(cleanForSpeech(text));
-    if (!chunks.length) return;
-    setLoadingVoiceId(id);
-    setSpeakingId(null);
-    try {
-      let next: Promise<string> = fetchVoiceChunk(chunks[0]);
-      for (let i = 0; i < chunks.length; i++) {
-        const url = await next;
-        if (run !== voiceRunRef.current) { URL.revokeObjectURL(url); return; }
-        if (i + 1 < chunks.length) next = fetchVoiceChunk(chunks[i + 1]);
-        const audio = new Audio(url);
-        audioRef.current = audio;
-        await audio.play();
-        setLoadingVoiceId(null);
-        setSpeakingId(id);
-        await new Promise<void>((resolve) => {
-          audio.onended = () => resolve();
-          audio.onerror = () => resolve();
-          audio.onpause = () => resolve();
-        });
-        URL.revokeObjectURL(url);
-        if (run !== voiceRunRef.current) return;
+  useEffect(() => {
+    if (!latestMessage || latestMessage.role !== "assistant" || !latestAssistantText) return;
+    const finished = !isLoading;
+    if (readNextReplyRef.current && autoRead) {
+      if (autoReadIdRef.current !== latestMessage.id) {
+        autoReadIdRef.current = latestMessage.id;
+        lessonVoice.begin(latestMessage.id, latestAssistantText, finished);
+      } else {
+        lessonVoice.append(latestMessage.id, latestAssistantText, finished);
       }
-    } catch (e) {
-      console.error("tts error", e);
-      if (run === voiceRunRef.current) toast.error(e instanceof Error ? e.message : "Voice playback failed");
+      if (finished) readNextReplyRef.current = false;
+    } else {
+      lessonVoice.append(latestMessage.id, latestAssistantText, finished);
     }
-    if (run === voiceRunRef.current) {
-      setSpeakingId(null);
-      setLoadingVoiceId(null);
-    }
-  };
+  }, [latestMessage?.id, latestAssistantText, isLoading, autoRead, lessonVoice.begin, lessonVoice.append]);
 
-  useEffect(() => () => stopVoice(), []);
+  const messageStateRef = useRef({ latestId: latestMessage?.id, isLoading });
+  messageStateRef.current = { latestId: latestMessage?.id, isLoading };
+  const activeVoiceRef = useRef(lessonVoice.activeId);
+  activeVoiceRef.current = lessonVoice.activeId;
+  const speakMessage = useCallback((id: string, text: string) => {
+    readNextReplyRef.current = false;
+    if (activeVoiceRef.current === id) lessonVoice.stop();
+    else lessonVoice.begin(id, text, !(messageStateRef.current.isLoading && messageStateRef.current.latestId === id));
+  }, [lessonVoice.stop, lessonVoice.begin]);
 
   const openChatGptVersion = () => {
     createTimePortalEffect(CHATGPT_VERSION_URL, "College Degree GPT ChatGPT Version (External)");
@@ -725,105 +672,13 @@ function ChatWindow({
             </div>
           )}
 
-          {messages.map((m) => {
-            if (m.role === "user") {
-              const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
-              return (
-                <div key={m.id} className="flex justify-end">
-                  <div className="max-w-[88%] sm:max-w-[85%] rounded-2xl bg-primary text-primary-foreground px-4 py-2.5 shadow-lg shadow-primary/20">
-                    <div className="whitespace-pre-wrap break-words text-[15px] leading-relaxed">{text}</div>
-                  </div>
-                </div>
-              );
-            }
-            const assistantText = m.parts
-              .map((p) => (p.type === "text" ? (p as any).text : ""))
-              .join("\n")
-              .trim();
-            const isSpeaking = speakingId === m.id;
-            const isVoiceLoading = loadingVoiceId === m.id;
-            return (
-              <div key={m.id} className="space-y-3 group animate-fade-in">
-                {m.parts.map((p, i) => {
-                  if (p.type === "text") {
-                    return (
-                      <div
-                        key={i}
-                        className="prose prose-sm sm:prose-base dark:prose-invert max-w-none break-words prose-pre:overflow-x-auto prose-pre:text-xs prose-img:rounded-xl prose-headings:scroll-mt-16 [&_table]:block [&_table]:overflow-x-auto [&_table]:whitespace-nowrap"
-                      >
-                        <MarkdownBlock text={(p as any).text} />
-                      </div>
-                    );
-                  }
-                  const anyPart = p as any;
-                  if (anyPart.type === "tool-generate_image" || anyPart.type?.startsWith?.("tool-generate_image")) {
-                    const output = anyPart.output ?? anyPart.result;
-                    const state = anyPart.state;
-                    if (output?.dataUrl) {
-                      return (
-                        <figure key={i} className="rounded-xl overflow-hidden border border-primary/30 bg-card shadow-xl shadow-primary/10 animate-scale-in">
-                          <img
-                            src={output.dataUrl}
-                            alt={output.prompt ?? "Generated lesson image"}
-                            loading="lazy"
-                            className="w-full h-auto"
-                          />
-                          {output.prompt && (
-                            <figcaption className="text-xs text-muted-foreground px-3 py-2 line-clamp-3">
-                              {output.prompt}
-                            </figcaption>
-                          )}
-                        </figure>
-                      );
-                    }
-                    if (output?.error) {
-                      return (
-                        <div key={i} className="text-xs text-destructive">Image failed: {output.error}</div>
-                      );
-                    }
-                    if (state === "input-available" || state === "call" || state === "partial-call" || state === "input-streaming") {
-                      return (
-                        <div key={i} className="flex items-center gap-2 text-sm text-muted-foreground italic">
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" /> Conjuring lesson image…
-                        </div>
-                      );
-                    }
-                  }
-                  return null;
-                })}
-                {assistantText && (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => speakMessage(m.id, assistantText)}
-                      className="inline-flex items-center gap-1.5 text-xs px-3 h-9 rounded-full border border-primary/30 bg-primary/5 hover:bg-primary/10 text-primary transition-all active:scale-95"
-                      aria-label={isSpeaking ? "Stop voice" : "Play professor voice"}
-                    >
-                      {isVoiceLoading ? (
-                        <><Loader2 className="h-3.5 w-3.5 animate-spin" /> Loading voice…</>
-                      ) : isSpeaking ? (
-                        <><Pause className="h-3.5 w-3.5" /> Stop</>
-                      ) : (
-                        <><Play className="h-3.5 w-3.5" /> Play professor voice</>
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => copyMessage(m.id, assistantText)}
-                      className="inline-flex items-center gap-1.5 text-xs px-3 h-9 rounded-full border border-border bg-muted/40 hover:bg-muted text-muted-foreground transition-all active:scale-95"
-                      aria-label="Copy lesson text"
-                    >
-                      {copiedId === m.id ? (
-                        <><Check className="h-3.5 w-3.5" /> Copied</>
-                      ) : (
-                        <><Copy className="h-3.5 w-3.5" /> Copy</>
-                      )}
-                    </button>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          {messages.map((message) => (
+            <LessonMessage key={message.id} message={message}
+              speaking={lessonVoice.activeId === message.id}
+              copied={copiedId === message.id}
+              voiceSupported={lessonVoice.supported}
+              onSpeak={speakMessage} onCopy={copyMessage} />
+          ))}
 
           {isLoading && messages[messages.length - 1]?.role === "user" && (
             <div className="text-muted-foreground text-sm italic flex items-center gap-2">
@@ -871,6 +726,21 @@ function ChatWindow({
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-2 pb-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] text-muted-foreground">Self-taught · non-accredited</span>
+            <Button type="button" variant="ghost" size="sm" className="h-8 px-2 text-xs"
+              disabled={!lessonVoice.supported} aria-pressed={autoRead}
+              aria-label="Read replies aloud automatically"
+              title="Free device voice · no AI credits"
+              onClick={() => {
+                setAutoRead((previous) => !previous);
+                readNextReplyRef.current = false;
+                if (autoRead) lessonVoice.stop();
+                else lessonVoice.unlock();
+              }}>
+              {autoRead ? <Volume2 /> : <VolumeX />} Voice {autoRead ? "on" : "off"} · free
+            </Button>
+          </div>
           {/* One-tap quick actions — no typing needed on phone */}
           <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {QUICK_ACTIONS.map((q) => (
@@ -925,7 +795,7 @@ function ChatWindow({
                 type="button"
                 size="icon"
                 variant="outline"
-                onClick={() => stop()}
+                onClick={() => { readNextReplyRef.current = false; lessonVoice.stop(); void stop(); }}
                 aria-label="Stop generating"
                 className="shrink-0 h-12 w-12 rounded-2xl"
               >

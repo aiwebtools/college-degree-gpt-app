@@ -17,3 +17,10 @@
 # In-site AI Bionic API backup
 
 - [x] Collect `BIONIC_API_KEY` and `BIONIC_BASE_URL` securely and wire Bionic (`GLM-5.3 Flash`) as automatic fallback when Lovable AI credits are exhausted.
+
+# Clear, smooth class chat and credit-free voice
+
+- [ ] Improve lesson contrast, paragraph spacing, and streaming performance.
+- [ ] Start with a fresh conversation while keeping previous classes in the sidebar; verify resume and downloads.
+- [ ] Add free device voice playback and optional reading as replies arrive; verify cancellation and long lessons.
+- [ ] Confirm Bionic image-generation capability — GLM outputs text only; awaiting a separate image-service name or documentation from Master.

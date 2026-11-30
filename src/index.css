@@ -64,6 +64,33 @@
 }
 
 @layer components {
+  .lesson-response {
+    color: hsl(var(--foreground));
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .lesson-response :where(p, li, strong, h1, h2, h3, h4, th, td, code) {
+    color: hsl(var(--foreground));
+  }
+
+  .lesson-response :where(p, ul, ol, blockquote, pre, table) {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .lesson-response :where(h1, h2, h3, h4) {
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+
+  .lesson-response :where(li) { margin-block: 0.5rem; }
+  .lesson-response :where(blockquote) { border-color: hsl(var(--primary)); }
+  .lesson-response :where(pre) { background: hsl(var(--muted)); }
+  .lesson-response > :first-child { margin-top: 0; }
+  .lesson-message { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+
   .glass {
     @apply bg-white/15 backdrop-blur-md border border-white/20 shadow-lg;
   }

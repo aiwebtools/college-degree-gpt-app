@@ -23,6 +23,8 @@ const YOUTUBE_SYSTEM_NOTE =
   "\n\nYOUTUBE LINKS: When sharing YouTube resources, ALWAYS include them as full clickable markdown links like [Title](https://youtube.com/watch?v=...) so the user can click them.";
 const IMAGE_SYSTEM_NOTE =
   "\n\nIMAGE TOOL: When your instructions call for a DALL-E image (course cover, end-of-segment recap image, degree completion cert), call the tool `generate_image` with a vivid descriptive prompt. Do not describe the image in text — actually call the tool so the user sees it.";
+const READABILITY_NOTE =
+  "\n\nLESSON PRESENTATION: Keep all teaching requirements above intact. Write clear, coherent explanations in short paragraphs with blank lines between them. Use descriptive markdown headings, spaced bullet lists, and one worked example at a time. Explain unfamiliar terms before using them. End each teaching segment with a brief recap and one relevant check-for-understanding question. Avoid walls of text, excessive emoji, and repeating the same explanation. Do not shorten or omit required course content; organize it into readable lesson segments.";
 
 const getErrorStatus = (error: unknown) => {
   if (!error || typeof error !== "object") return undefined;
@@ -123,7 +125,7 @@ Deno.serve(async (req) => {
       });
       const bionicResult = streamText({
         model: bionic.chat(bionicModel),
-        system: SYSTEM_PROMPT + YOUTUBE_SYSTEM_NOTE,
+        system: SYSTEM_PROMPT + YOUTUBE_SYSTEM_NOTE + READABILITY_NOTE,
         messages: modelMessages,
         stopWhen: stepCountIs(10),
       });
@@ -197,7 +199,7 @@ Deno.serve(async (req) => {
 
     const result = streamText({
       model,
-      system: SYSTEM_PROMPT + IMAGE_SYSTEM_NOTE + YOUTUBE_SYSTEM_NOTE,
+      system: SYSTEM_PROMPT + IMAGE_SYSTEM_NOTE + YOUTUBE_SYSTEM_NOTE + READABILITY_NOTE,
       messages: modelMessages,
       tools: { generate_image: generateImage },
       stopWhen: stepCountIs(20),
