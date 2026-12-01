@@ -23,4 +23,12 @@ describe('public lesson search', () => {
     expect(matches.map((lesson) => lesson.id)).toContain('stanford-psych-1-intro-psychology');
     expect(matches[0].pdfPath).toBe('/downloads/psychology/stanford-psych-1-introduction-to-psychology.pdf');
   });
+  test('finds the complete Oxford Roman Private Law course by institution, subject, and course number', () => {
+    const matches = searchPublicLessons(publicLessons, 'oxford roman LAW-103');
+    expect(matches).toHaveLength(1);
+    expect(matches[0].id).toBe('oxford-law-103-roman-private-law');
+    expect(matches[0].description).toContain('161-page');
+    expect(matches[0].description).toContain('50 full lessons');
+    expect(matches[0].pdfPath).toBe('/downloads/law/oxford-ba-law-course-3-roman-private-law.pdf');
+  });
 });

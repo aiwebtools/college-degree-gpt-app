@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, Download, Search } from 'lucide-react';
+import { BookOpen, Search } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import CourseDownloadButton from '@/components/CourseDownloadButton';
 import { publicLessons, searchPublicLessons } from '@/data/publicLessons';
 
 export default function PublicLessonLibrary() {
@@ -19,7 +19,10 @@ export default function PublicLessonLibrary() {
           </span>
         </AccordionTrigger>
         <AccordionContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">AI-generated lessons for everyone, at no cost. Self-paced, self-taught learning — not accredited; no official degrees or college credits.</p>
+          <div className="space-y-2 text-sm text-muted-foreground">
+            <p>Full-length, AI-generated degree simulations and course lessons for everyone, at no cost. Self-paced, self-taught learning—not accredited; no official degrees or college credits.</p>
+            <p className="text-xs">Course PDFs are limited to 3 downloads in any rolling 24 hours per device. Your first download includes a one-time agreement; learning in the in-site AI is always available.</p>
+          </div>
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input type="search" aria-label="Search free degree and course PDFs" placeholder="Search degrees, courses, subjects…" value={query} onChange={(event) => setQuery(event.target.value)} className="h-11 pl-9 text-base" />
@@ -34,9 +37,7 @@ export default function PublicLessonLibrary() {
                   <p className="text-xs text-primary">{lesson.kind} · {lesson.subject} · Free PDF</p>
                   <h3 className="break-words font-semibold">{lesson.title}</h3>
                   <p className="break-words text-sm text-muted-foreground">{lesson.description}</p>
-                  <Button asChild variant="outline" size="sm" className="h-auto min-h-11 whitespace-normal">
-                    <a href={lesson.pdfPath} download><Download className="mr-2 h-4 w-4 shrink-0" />Download {lesson.title} PDF</a>
-                  </Button>
+                  <CourseDownloadButton lesson={lesson} />
                 </li>
               ))}
             </ul>

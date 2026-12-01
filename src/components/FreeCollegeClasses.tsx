@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import AnimatedSection from './AnimatedSection';
 import GlassMorphism from './ui/GlassMorphism';
 import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/timeEffects';
+import PromptDownloadButton from './PromptDownloadButton';
 
 const subjects = [
   {
@@ -159,6 +160,9 @@ const FreeCollegeClasses: React.FC = () => {
             >
               Start Your Free College Classes (In-Site Version)
             </Button>
+            <PromptDownloadButton className="h-auto min-h-12 w-full whitespace-normal rounded-full border-white px-8 py-4 text-base text-white hover:bg-white/20 md:w-auto">
+              Download the Free Prompt — Learn Anytime
+            </PromptDownloadButton>
             <Button
               size="lg"
               variant="outline"

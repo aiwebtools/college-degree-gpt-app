@@ -4,8 +4,10 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import GlassMorphism from './ui/GlassMorphism';
 import AnimatedSection from './AnimatedSection';
-import { Download, Swords, Link, Unlink } from 'lucide-react';
+import { Swords } from 'lucide-react';
 import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/timeEffects';
+import PromptDownloadButton from './PromptDownloadButton';
+import ChatGptRetirementNotice from './ChatGptRetirementNotice';
 
 const Hero: React.FC = () => {
   // Set video playing to true by default
@@ -102,15 +104,16 @@ const Hero: React.FC = () => {
           >
             Explore AI Web Tools (EXTERNAL SITE)
           </Button>
-          <Button 
-            size="lg" 
-            variant="secondary" 
-            className="rounded-full px-8 py-6 text-base font-semibold flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white w-full md:w-auto border border-blue-500"
-            onClick={handleExternalLink('https://docs.google.com/document/u/0/d/1TpVG9pncULpkHy9IhAjyXIgScyTW703Lf-IQKkXeJs4/pub?pli=1', 'Save This Prompt For Future Learning (External Document)')}
+          <PromptDownloadButton
+            variant="secondary"
+            className="h-auto min-h-[52px] w-full whitespace-normal rounded-full border border-blue-500 bg-blue-600 px-8 py-6 text-base font-semibold text-white hover:bg-blue-700 md:w-auto"
           >
-            <Download size={18} />
-            Save This Prompt For Future Learning (EXTERNAL DOCUMENT)
-          </Button>
+            Download the Free Prompt (COPY &amp; PASTE)
+          </PromptDownloadButton>
+        </AnimatedSection>
+
+        <AnimatedSection animation="fade-in-up" delay={0.3} className="mt-8 w-full max-w-5xl">
+          <ChatGptRetirementNotice />
         </AnimatedSection>
         
         <AnimatedSection animation="fade-in-up" delay={0.4} className="mt-16 w-full max-w-5xl">

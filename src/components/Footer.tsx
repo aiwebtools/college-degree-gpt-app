@@ -3,6 +3,7 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
 import { createTimePortalEffect } from '@/utils/timeEffects';
+import PromptDownloadButton from './PromptDownloadButton';
 
 const Footer: React.FC = () => {
   const handleExternalLink = (url: string, buttonText: string) => (e: React.MouseEvent) => {
@@ -40,6 +41,11 @@ const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="#" onClick={handleExternalLink('https://docs.google.com/document/d/1TpVG9pncULpkHy9IhAjyXIgScyTW703Lf-IQKkXeJs4/edit?tab=t.0', 'Open Source College Degree GPT Prompt (External Document)')} className="text-muted-foreground hover:text-foreground transition-colors">Open Source College Degree GPT Prompt (EXTERNAL DOCUMENT)</a>
+              </li>
+              <li className="pt-2">
+                <PromptDownloadButton size="sm" className="h-auto min-h-10 w-full whitespace-normal">
+                  Download the Free Teaching Prompt
+                </PromptDownloadButton>
               </li>
               <li>
                 <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-6730d59e8e648190be4221e319aad5cd-learn-any-course-gpt', 'Learn Any Course GPT (ChatGPT Version / External)')} className="text-muted-foreground hover:text-foreground transition-colors">Learn Any Course GPT (CHATGPT VERSION / EXTERNAL)</a>

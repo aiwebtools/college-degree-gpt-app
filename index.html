@@ -170,15 +170,12 @@
     <!-- Ensure proper rendering on Facebook's browser -->
     <meta name="format-detection" content="telephone=no" />
     
-    <!-- Force hardware acceleration for smoother transitions -->
+    <!-- Smooth text without transforming the body; body transforms move fixed dialogs off-screen. -->
     <style>
       body {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        transform: translateZ(0);
         backface-visibility: hidden;
-        perspective: 1000;
-        transform-style: preserve-3d;
       }
     </style>
   </head>

@@ -3,7 +3,11 @@
 - [x] Add the existing College Degree GPT prompt link to the hamburger menu.
 - [x] Add a searchable accordion for free, public AI-generated lesson PDFs.
 - [x] Verify menu and library on mobile and desktop (320px, 454px, and 1280px; prompt destination checked).
-- [ ] Populate the library with existing lesson PDFs — Master confirmed the files are still generating and will provide them later.
+- [x] Add Oxford BA Law Course 3 (Roman Private Law), a 161-page uploaded course with 10 modules and 50 lessons.
+- [ ] Add future owner-uploaded course PDFs with the same depth, clear institution-emulation notices, search tags, and tested downloads.
+- [x] Add a one-time course-download agreement and a three-download rolling 24-hour limit, with an in-site learning option when the limit is reached.
+- [x] Add a ChatGPT-version retirement countdown ending December 10, 2026 at 11:59 PM UTC; keep the in-site AI and downloadable prompt prominent after retirement.
+- [x] Add direct prompt-download buttons across the home page and verify mobile downloads and layout.
 
 # Generate a complete public self-study program
 

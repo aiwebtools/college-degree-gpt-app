@@ -7,3 +7,4 @@
 - Throttle chat stream rendering and memoize individual message rows; this keeps the composer responsive in long classes.
 - Open `/chat` as a new conversation and restore saved lessons only through explicit thread selection; cancel stale history reads to prevent cross-thread flashes.
 - Keep the original teaching prompt verbatim and append presentation guidance separately; this preserves the owner's operating instructions.
+- Route every catalog course PDF through the shared course-download button so acknowledgement and pacing stay consistent; keep the separate open-source prompt download outside that course-only flow.

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import AnimatedSection from './AnimatedSection';
 import GlassMorphism from './ui/GlassMorphism';
 import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/timeEffects';
+import PromptDownloadButton from './PromptDownloadButton';
 
 const CTA: React.FC = () => {
   const navigate = useNavigate();
@@ -68,6 +69,9 @@ const CTA: React.FC = () => {
               >
                 CHATGPT VERSION / EXTERNAL
               </Button>
+              <PromptDownloadButton className="h-auto min-h-12 w-full whitespace-normal rounded-full px-8 py-4 text-base md:w-auto">
+                Download the Free Teaching Prompt
+              </PromptDownloadButton>
               <Button 
                 size="lg" 
                 variant="outline" 

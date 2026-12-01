@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Menu, X, ExternalLink, Home, BookOpen, Wrench, MessageCircle, MoreHorizontal, Download } from 'lucide-react';
 import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/timeEffects';
 import PublicLessonLibrary from './PublicLessonLibrary';
+import ChatGptRetirementNotice from './ChatGptRetirementNotice';
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -92,6 +93,7 @@ const Navbar: React.FC = () => {
             <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
               CHATGPT VERSION / EXTERNAL
             </Button>
+            <ChatGptRetirementNotice compact />
             <Button
               variant="outline"
               className="h-auto min-h-12 w-full justify-start gap-3 whitespace-normal py-3 text-left text-sm"

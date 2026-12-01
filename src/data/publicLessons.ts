@@ -11,6 +11,29 @@ export interface PublicLesson {
 // Add only owner-approved, public PDF files. Student chat histories stay private.
 export const publicLessons: PublicLesson[] = [
   {
+    id: 'oxford-law-103-roman-private-law',
+    title: 'Course 3: A Roman Introduction to Private Law (LAW-103 Equivalent)',
+    subject: 'Law',
+    kind: 'Course',
+    description:
+      'A complete 161-page Oxford BA Law (Jurisprudence) self-study emulation: 10 modules and 50 full lessons using tutorial questions, primary sources, worked legal problems, essays, readings, and mastery checks.',
+    tags: [
+      'law',
+      'oxford',
+      'jurisprudence',
+      'roman law',
+      'private law',
+      'law 103',
+      'contract',
+      'property',
+      'succession',
+      'unjust enrichment',
+      'free college',
+      'course 3',
+    ],
+    pdfPath: '/downloads/law/oxford-ba-law-course-3-roman-private-law.pdf',
+  },
+  {
     id: 'stanford-psych-1-intro-psychology',
     title: 'Course 1: Introduction to Psychology (PSYCH 1 Equivalent)',
     subject: 'Psychology',
