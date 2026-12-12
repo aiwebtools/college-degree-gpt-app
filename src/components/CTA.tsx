@@ -41,12 +41,12 @@ const CTA: React.FC = () => {
               Begin Your Educational Journey Today
             </h2>
             <p className="text-lg mx-auto mb-8 max-w-2xl text-gray-800 font-medium">
-              Access comprehensive college-level education on any subject, on your schedule, with personalized instruction from College Degree GPT.
+              Build knowledge and confidence with college-level self-study on your schedule. College Degree GPT supports self-learning and self-empowerment—not an accredited education or official degree.
             </p>
             
             <div className="mb-6 bg-yellow-100/80 border border-yellow-300 rounded-lg p-4 text-sm text-gray-800">
               <p className="mb-2">
-                <strong>Important:</strong> College Degree GPT provides educational content for self-study and is not an accredited degree program.
+                <strong>NON-ACCREDITED SELF-LEARNING ONLY:</strong> The AI chat, lessons, and degree simulations are for self-mastery. No official degree, college credit, diploma, or professional qualification is awarded.
               </p>
               <p>
                 This service cannot be used as a substitute for formal education requirements on job applications, professional licensing, or graduate school admissions.

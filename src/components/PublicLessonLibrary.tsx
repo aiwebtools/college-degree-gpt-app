@@ -20,7 +20,7 @@ export default function PublicLessonLibrary() {
         </AccordionTrigger>
         <AccordionContent className="space-y-4">
           <div className="space-y-2 text-sm text-muted-foreground">
-            <p>Full-length, AI-generated degree simulations and course lessons for everyone, at no cost. Self-paced, self-taught learning—not accredited; no official degrees or college credits.</p>
+            <p><strong>NOT ACCREDITED — SELF-LEARNING ONLY.</strong> Free AI-generated degree simulations and course lessons for self-mastery and self-empowerment. No official degrees, diplomas, college credits, or professional qualifications are awarded. We are not affiliated with the institutions referenced; these are not their exact teaching or official courseware.</p>
             <p className="text-xs">Course PDFs are limited to 3 downloads in any rolling 24 hours per device. Your first download includes a one-time agreement; learning in the in-site AI is always available.</p>
           </div>
           <div className="relative">
@@ -34,7 +34,7 @@ export default function PublicLessonLibrary() {
             <ul className="space-y-3">
               {results.map((lesson) => (
                 <li key={lesson.id} className="space-y-2 border-b border-border pb-3">
-                  <p className="text-xs text-primary">{lesson.kind} · Free PDF</p>
+                  <p className="text-xs text-primary">{lesson.kind} · Free PDF · Non-accredited self-study</p>
                   <h3 className="break-words font-semibold">{lesson.title}</h3>
                   <p className="break-words text-sm text-muted-foreground">{lesson.description}</p>
                   <CourseDownloadButton lesson={lesson} />

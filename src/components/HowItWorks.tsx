@@ -69,9 +69,9 @@ const HowItWorks: React.FC = () => {
         <AnimatedSection animation="fade-in" className="mb-16">
           <div className="max-w-4xl mx-auto">
             <div className="bg-yellow-100/20 border border-yellow-300/30 rounded-lg p-5 backdrop-blur-sm">
-              <h3 className="text-lg font-semibold mb-2 text-yellow-300">Disclaimer</h3>
+              <h3 className="text-lg font-semibold mb-2 text-yellow-300">Non-Accredited Self-Learning — Not a Degree Program</h3>
               <p className="text-white/90 mb-3">
-                College Degree GPT provides educational content for every college degree from any institution. While it is not a substitute for an accredited degree, it serves as a valuable resource for self-study and an opportunity for those who may not have access to traditional higher education.
+                College Degree GPT offers AI-generated learning for self-mastery and self-empowerment. All classes and degree simulations are non-accredited self-study materials, not enrollment at a college or an official degree program. No degrees, college credits, or official qualifications are awarded. We are not affiliated with the institutions referenced; simulations are not their exact teaching or official courseware.
               </p>
               <p className="text-white/90">
                 This service cannot be used as a substitute for formal education requirements on job applications, professional licensing, or graduate school admissions.
@@ -83,13 +83,13 @@ const HowItWorks: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <AnimatedSection className="mb-8">
-              <span className="chip mb-3">How It Works</span>
+              <span className="chip mb-3">How Self-Learning Works · Non-Accredited</span>
               <h2 className="heading text-3xl md:text-4xl mb-4 text-white">Your Self-Paced Debt Free Educational Journey, Begins...</h2>
               <p className="subheading text-gray-200">College Degree GPT offers a complete self-paced learning experience, guiding you through everything from curriculum planning to step-by-step instructions and 24/7 personalized answers to your questions. Study on your own schedule, in your own way, at your own pace—without the risk of defaulting on student loans.</p>
             </AnimatedSection>
             
             <div className="space-y-12 mt-10">
-              <Step number={1} title="Select Your Degree" description="Choose any college degree program that interests you, and specify your college of choice if desired." delay={0.1} />
+              <Step number={1} title="Choose Your Self-Study Path" description="Choose a subject or degree-inspired simulation. A college can be a reference—not an affiliation, enrollment, or accredited qualification." delay={0.1} />
               
               <Step number={2} title="Review Course List" description="Receive a comprehensive list of all required and elective courses organized by year and semester." delay={0.2} />
               
@@ -97,7 +97,7 @@ const HowItWorks: React.FC = () => {
               
               <Step number={4} title="Complete Individual Lessons" description="Move through each lesson sequentially, with clear explanations, examples, and visual aids." delay={0.4} />
               
-              <Step number={5} title="Progress Through Your Degree" description="Advance from course to course, building a comprehensive education on your schedule." delay={0.5} />
+              <Step number={5} title="Build Your Knowledge & Self-Mastery" description="Advance from lesson to lesson on your schedule. Your reward is personal growth and understanding—not an official degree or college credit." delay={0.5} />
             </div>
           </div>
           

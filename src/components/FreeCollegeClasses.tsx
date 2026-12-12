@@ -65,7 +65,7 @@ const faqs = [
   },
   {
     q: 'Will I earn college credit or a certificate?',
-    a: 'No — and we will never pretend otherwise. This is self-taught, non-accredited learning for informational and educational purposes. It cannot replace formal education requirements on job applications, professional licensing, or graduate school admissions. What it gives you instead is a real college-level education at no cost, and freedom from debt.',
+    a: 'No. No official degree, diploma, certificate, college credit, or professional qualification is awarded. Every class and downloadable degree simulation is non-accredited, AI-generated self-study material for self-mastery and self-empowerment. We are not affiliated with the institutions referenced, and simulations are not their exact teaching or official courseware. This learning cannot replace formal education requirements on job applications, professional licensing, or graduate school admissions.',
   },
   {
     q: 'What makes these classes different from other free online courses?',
@@ -92,12 +92,12 @@ const FreeCollegeClasses: React.FC = () => {
 
       <div className="section-container relative z-10">
         <AnimatedSection className="text-center mb-12">
-          <span className="chip mb-4">Free College Classes</span>
+          <span className="chip mb-4">Free College-Level Self-Study · Non-Accredited</span>
           <h2 className="heading text-3xl md:text-4xl lg:text-5xl mb-6 text-white">
             Free College Classes on <span className="text-red-500">Any Subject</span> — Taught, Not Just Uploaded
           </h2>
           <p className="subheading text-lg max-w-3xl mx-auto text-gray-200">
-            Looking for free college classes online? College Degree GPT gives you a complete college education at no cost: pick any degree or subject, get the full course list a real college would use, and learn every class lesson by lesson with a free AI professor — no tuition, no fees, no student debt.
+            Looking for free college classes online? Explore college-level subjects with a free AI professor through non-accredited, self-taught learning. Choose a subject or degree-inspired simulation and learn lesson by lesson—for knowledge, self-mastery, and self-empowerment, not college credit or an official degree.
           </p>
         </AnimatedSection>
 
@@ -145,7 +145,7 @@ const FreeCollegeClasses: React.FC = () => {
         <AnimatedSection className="text-center">
           <div className="mb-6 bg-yellow-100/80 border border-yellow-300 rounded-lg p-4 text-sm text-gray-800 max-w-3xl mx-auto">
             <p className="mb-2">
-              <strong>Important:</strong> College Degree GPT provides free educational content for self-study and is not an accredited degree program.
+              <strong>Not accredited. Not a degree program.</strong> All classes and downloads are free self-learning materials for self-mastery and self-empowerment. No official degrees, college credits, or qualifications are awarded.
             </p>
             <p>
               This service cannot be used as a substitute for formal education requirements on job applications, professional licensing, or graduate school admissions.

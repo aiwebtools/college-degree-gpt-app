@@ -30,17 +30,17 @@ const Features: React.FC = () => {
     <section id="features" className="py-24 bg-gray-800">
       <div className="section-container">
         <AnimatedSection className="text-center mb-16">
-          <span className="chip mb-3">Features</span>
-          <h2 className="heading text-3xl md:text-4xl mb-4 text-white">Your Complete Educational Experience</h2>
+          <span className="chip mb-3">Self-Empowerment · Non-Accredited Learning</span>
+          <h2 className="heading text-3xl md:text-4xl mb-4 text-white">Your Self-Learning & Self-Mastery Experience</h2>
           <p className="subheading mx-auto text-gray-200">
-            College Degree GPT delivers a comprehensive college education experience with personalized, detailed instruction on any subject.
+            College Degree GPT offers detailed AI-guided, college-level self-study. All learning is non-accredited and for personal empowerment—not an official degree, college credit, or professional qualification.
           </p>
         </AnimatedSection>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
           <Feature 
             title="Complete Course Structure" 
-            description="Meticulously organized courses by academic year and semester, following actual college curricula."
+            description="Degree-inspired self-study courses organized by year and semester. AI-generated simulations—not official institutional courseware or accredited programs."
             delay={0.1}
             icon={
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-6">

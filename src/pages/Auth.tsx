@@ -79,8 +79,13 @@ export default function Auth() {
             by <a href="https://aiwebtools.ai" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">aiwebtools.ai</a>
           </p>
           <p className="text-sm text-muted-foreground">
-            Sign in to start your free virtual college education
+            Sign in for free self-learning and self-empowerment
           </p>
+        </div>
+
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
+          <p className="font-semibold">Non-accredited self-study — not a degree program.</p>
+          <p className="mt-1 text-muted-foreground">Your account saves your learning, not college enrollment. AI lessons and degree simulations award no official degrees, college credits, or professional qualifications.</p>
         </div>
 
         <Button onClick={google} variant="outline" className="w-full" type="button">

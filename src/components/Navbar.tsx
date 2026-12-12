@@ -52,7 +52,7 @@ const Navbar: React.FC = () => {
             <div className="flex min-w-0 flex-col">
               <span className="font-bold text-lg tracking-tight text-gray-900 dark:text-white">College Degree GPT</span>
               <span className="italic text-[11px] text-primary/80 font-serif" style={{ fontFamily: '"Great Vibes","Pinyon Script","Dancing Script",cursive' }}>a product of imagination</span>
-              <span className="text-xs text-gray-700 dark:text-gray-300">Self-Taught Learning Experience</span>
+              <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">Non-Accredited · Self-Learning</span>
               <a href="#" onClick={handleExternalLink(AIWEBTOOLS_URL, 'Presented by AWT PRODUCTIONS')} className="text-xs text-gray-700 dark:text-gray-300 hover:underline">Presented by AWT PRODUCTIONS</a>
             </div>
           </div>
@@ -90,6 +90,9 @@ const Navbar: React.FC = () => {
             <Button size="sm" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
               USE COLLEGE DEGREE GPT (IN-SITE VERSION)
             </Button>
+            <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
+              <strong>Not accredited. For self-learning and self-empowerment only.</strong> The AI chat, lessons, and degree simulations do not award degrees, college credits, or official qualifications.
+            </p>
             <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
               CHATGPT VERSION / EXTERNAL
             </Button>

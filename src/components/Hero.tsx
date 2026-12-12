@@ -59,7 +59,7 @@ const Hero: React.FC = () => {
       <div className="section-container relative z-10 flex flex-col items-center justify-center">
         <AnimatedSection animation="fade-in-down" className="mb-6">
           <span className="chip bg-red-500/20 text-white font-medium border border-red-500/30 flex items-center gap-2">
-            <Swords size={14} className="text-red-400" /> Liberation Education Movement
+            <Swords size={14} className="text-red-400" /> Self-Learning · Self-Empowerment
           </span>
         </AnimatedSection>
         
@@ -68,8 +68,12 @@ const Hero: React.FC = () => {
             Break Free From The <span className="text-red-500">Education Debt Cycle</span>
           </h1>
           <h2 className="subheading text-lg md:text-xl max-w-2xl mx-auto text-white bg-black/30 backdrop-blur-sm p-4 rounded-lg border border-red-500/20">
-            Complete college-level education on any subject, with no tuition, no debt, and no restrictions. The revolution in learning starts now.
+            Free college-level self-learning on any subject. Build knowledge, confidence, and self-mastery—with no tuition and no student debt. Learn for your own empowerment, not an official degree.
           </h2>
+          <div className="mt-4 max-w-3xl mx-auto rounded-xl border-2 border-red-400/60 bg-black/60 p-4 text-white text-sm sm:text-base leading-relaxed">
+            <p className="font-bold">NOT ACCREDITED — SELF-LEARNING, NOT A DEGREE PROGRAM</p>
+            <p className="mt-2">Everything here—the AI professor, lessons, and downloadable degree simulations—is for self-taught education and self-empowerment. No official degree, diploma, college credit, or professional qualification is awarded.</p>
+          </div>
           <div className="mt-4 text-sm text-white/80 max-w-3xl mx-auto space-y-2">
             <p>
               <em>Note: College Degree GPT provides a self-taught approach to learning and is not an accredited degree program. This is not affiliated with any academic institution and does not grant official college credits or degrees, but it does grant you <span className="text-red-400 font-semibold">freedom</span>.</em>

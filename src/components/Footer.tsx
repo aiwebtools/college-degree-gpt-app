@@ -32,7 +32,7 @@ const Footer: React.FC = () => {
               <span className="font-bold tracking-tight">College Degree GPT</span>
             </div>
             <p className="text-sm text-muted-foreground">
-              Your personal AI professor, offering comprehensive college education on any subject. Part of the AI Web Tools collection of free AI tools.
+              Your AI guide to non-accredited, college-level self-learning. Free educational materials for self-mastery and self-empowerment—not an official degree. Part of the AI Web Tools collection.
             </p>
           </div>
           
@@ -104,6 +104,11 @@ const Footer: React.FC = () => {
           </div>
         </div>
         
+        <div className="mt-8 rounded-xl border-2 border-primary/30 bg-primary/5 p-5 text-sm leading-relaxed">
+          <h3 className="font-bold text-foreground">NOT ACCREDITED. SELF-LEARNING & SELF-EMPOWERMENT ONLY.</h3>
+          <p className="mt-2 text-foreground">College Degree GPT is not a college or an accredited degree program. All AI lessons and downloadable degree simulations are self-study materials. We award no official degrees, diplomas, certificates, college credits, or professional qualifications.</p>
+          <p className="mt-2 text-muted-foreground">We are not affiliated with the schools referenced. AI-generated simulations are not their exact teaching or official courseware. These materials cannot replace formal education requirements for jobs, professional licensing, or graduate admissions. For informational, educational, and research purposes only.</p>
+        </div>
         <div className="mt-12 pt-6 border-t border-border text-center">
           <p className="text-3xl md:text-4xl text-primary mb-3" style={{ fontFamily: '"Great Vibes","Pinyon Script","Dancing Script",cursive' }}>
             a product of imagination

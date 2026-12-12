@@ -650,6 +650,7 @@ function ChatWindow({
               <div className="text-sm font-semibold text-primary">College Degree GPT</div>
               <h2 className="text-2xl sm:text-3xl font-bold text-balance">What would you like to learn?</h2>
               <p className="text-muted-foreground max-w-sm text-sm sm:text-base text-balance">Choose a subject, or tell me the degree and college you’d like to study.</p>
+              <p className="max-w-md rounded-xl border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed"><strong>Non-accredited self-learning for self-empowerment.</strong> This AI tutor helps you build knowledge and self-mastery—not earn a degree or college credit. Any college reference is a simulation, not an affiliation or official courseware.</p>
             </div>
           )}
 
@@ -707,7 +708,7 @@ function ChatWindow({
       >
         <div className="max-w-3xl mx-auto px-3 sm:px-4 pt-2 pb-3 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] text-muted-foreground">Self-taught · non-accredited</span>
+            <span className="min-w-0 flex-1 text-[11px] font-medium text-muted-foreground">Non-accredited · Self-learning &amp; empowerment · No degrees or credits</span>
             <Button type="button" variant="ghost" size="sm" className="h-8 px-2 text-xs"
               disabled={!lessonVoice.supported} aria-pressed={autoRead}
               aria-label="Read replies aloud automatically"
