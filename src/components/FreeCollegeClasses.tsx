@@ -167,7 +167,7 @@ const FreeCollegeClasses: React.FC = () => {
               size="lg"
               variant="outline"
               className="rounded-full px-8 py-6 text-base w-full md:w-auto border-white text-white hover:bg-white/20"
-              onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}
+              onClick={handleExternalLink('https://chatgpt.com/plugins/plugin_8043d1c491b88191b67a77745b01f02f', 'TRY THE CHATGPT PLUGIN FREE')}
             >
               TRY THE CHATGPT PLUGIN FREE
             </Button>

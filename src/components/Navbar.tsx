@@ -66,7 +66,7 @@ const Navbar: React.FC = () => {
               <Button size="sm" className="rounded-full px-6 bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
                 USE COLLEGE DEGREE GPT (IN-SITE VERSION)
               </Button>
-              <Button size="sm" variant="outline" className="rounded-full px-6" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}>
+              <Button size="sm" variant="outline" className="rounded-full px-6" onClick={handleExternalLink('https://chatgpt.com/plugins/plugin_8043d1c491b88191b67a77745b01f02f', 'TRY THE CHATGPT PLUGIN FREE')}>
                 TRY THE CHATGPT PLUGIN FREE
               </Button>
             </div>
@@ -93,7 +93,7 @@ const Navbar: React.FC = () => {
             <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
               <strong>Not accredited. For self-learning and self-empowerment only.</strong> The AI chat, lessons, and degree simulations do not award degrees, college credits, or official qualifications.
             </p>
-            <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}>
+            <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/plugins/plugin_8043d1c491b88191b67a77745b01f02f', 'TRY THE CHATGPT PLUGIN FREE')}>
               TRY THE CHATGPT PLUGIN FREE
             </Button>
             <ChatGptRetirementNotice compact />

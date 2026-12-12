@@ -40,7 +40,7 @@ import { createTimePortalEffect } from "@/utils/timeEffects";
 
 type Thread = { id: string; title: string; updated_at: string };
 
-const CHATGPT_VERSION_URL = "https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt";
+const CHATGPT_VERSION_URL = "https://chatgpt.com/plugins/plugin_8043d1c491b88191b67a77745b01f02f";
 
 const CREDIT_FALLBACK_COPY =
   "Sorry, community credits have run out for today. Please try the free ChatGPT plugin for College Degree GPT while credits refresh.";
