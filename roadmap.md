@@ -28,3 +28,6 @@
 - [ ] Start with a fresh conversation while keeping previous classes in the sidebar; verify resume and downloads.
 - [ ] Add free device voice playback and optional reading as replies arrive; verify cancellation and long lessons.
 - [ ] Confirm Bionic image-generation capability — GLM outputs text only; awaiting a separate image-service name or documentation from Master.
+## Current delivery
+- [ ] Index and verify 47 uploaded simulations first.
+- [ ] Check voice, fresh chat, context and lesson visuals with Bionic.
