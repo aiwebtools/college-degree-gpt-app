@@ -29,6 +29,7 @@
 - [x] Add free device voice playback and optional reading as replies arrive; verify cancellation and long lessons.
 - [x] Verified Bionic can draw SVG illustrations; no dedicated image model identified in its catalog.
 ## Current delivery
+- [x] Add shared glowing buttons and richer visual depth; verified desktop, 320px/390px phones, navigation, and reduced-motion behavior.
 - [x] Index and verify 47 uploaded simulations first.
 - [x] Check voice, fresh chat, context and lesson visuals with Bionic.
 - [x] Reinforce non-accredited self-learning and self-empowerment notices across the website; verified desktop, 320px/390px phones, sign-in, and signed-in chat.

@@ -16,12 +16,12 @@ const GlassMorphism: React.FC<GlassMorphismProps> = ({
   const getIntensityClasses = () => {
     switch (intensity) {
       case 'low':
-        return 'bg-gray-200 backdrop-blur-sm border border-gray-300 shadow-sm';
+        return 'glass-surface backdrop-blur-sm border shadow-sm';
       case 'high':
-        return 'bg-gray-200 backdrop-blur-xl border border-gray-300 shadow-xl';
+        return 'glass-surface backdrop-blur-xl border shadow-xl';
       case 'medium':
       default:
-        return 'bg-gray-200 backdrop-blur-md border border-gray-300 shadow-lg';
+        return 'glass-surface backdrop-blur-md border shadow-lg';
     }
   };
 

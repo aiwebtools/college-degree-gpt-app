@@ -1,5 +1,7 @@
 # Project rules
 
+- Keep button glow and glass depth in shared UI styles with semantic color tokens; use interaction-only motion and honor reduced-motion preferences to avoid slowing lesson playback.
+
 - Keep non-accreditation and self-learning notices visible across navigation, homepage sections, sign-in, chat, and every catalog entry; degree simulations must never imply institutional enrollment or awarded qualifications.
 
 - Keep public PDF lessons in a typed, owner-approved catalog separate from private chats; public downloads must never expose student conversations.
