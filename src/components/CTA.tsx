@@ -65,9 +65,9 @@ const CTA: React.FC = () => {
                 size="lg" 
                 variant="outline" 
                 className="rounded-full px-8 py-6 text-base w-full md:w-auto"
-                onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}
+                onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}
               >
-                CHATGPT VERSION / EXTERNAL
+                TRY THE CHATGPT PLUGIN FREE
               </Button>
               <PromptDownloadButton className="h-auto min-h-12 w-full whitespace-normal rounded-full px-8 py-4 text-base md:w-auto">
                 Download the Free Teaching Prompt

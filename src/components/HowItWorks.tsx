@@ -150,8 +150,8 @@ const HowItWorks: React.FC = () => {
                   <Button onClick={handleInternalChat} className="h-auto min-h-10 w-full sm:w-auto whitespace-normal break-words bg-red-500 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-red-600 transition-colors">
                     Use College Degree GPT (IN-SITE VERSION)
                   </Button>
-                  <Button variant="outline" className="h-auto min-h-10 w-full sm:w-auto whitespace-normal break-words border border-primary text-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/10 transition-colors" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
-                    CHATGPT VERSION / EXTERNAL
+                  <Button variant="outline" className="h-auto min-h-10 w-full sm:w-auto whitespace-normal break-words border border-primary text-primary px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/10 transition-colors" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}>
+                    TRY THE CHATGPT PLUGIN FREE
                   </Button>
                 </div>
               </div>

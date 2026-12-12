@@ -48,7 +48,7 @@ const Footer: React.FC = () => {
                 </PromptDownloadButton>
               </li>
               <li>
-                <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-6730d59e8e648190be4221e319aad5cd-learn-any-course-gpt', 'Learn Any Course GPT (ChatGPT Version / External)')} className="text-muted-foreground hover:text-foreground transition-colors">Learn Any Course GPT (CHATGPT VERSION / EXTERNAL)</a>
+                <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-6730d59e8e648190be4221e319aad5cd-learn-any-course-gpt', 'TRY THE CHATGPT PLUGIN FREE')} className="text-muted-foreground hover:text-foreground transition-colors">TRY THE CHATGPT PLUGIN FREE</a>
               </li>
               <li>
                 <a href="#" onClick={handleExternalLink('https://learnanyskillgpt.lovable.app/', 'Learn Any Skill GPT (External Site)')} className="text-muted-foreground hover:text-foreground transition-colors">Learn Any Skill GPT (EXTERNAL SITE)</a>
@@ -57,7 +57,7 @@ const Footer: React.FC = () => {
                 <a href="#" onClick={handleExternalLink('https://docs.google.com/document/d/1qtDKo3XN_EsspgrQD72Cpq2qh83H5xSd/edit?usp=sharing&ouid=116187507271950139405&rtpof=true&sd=true', 'Free AI Tools List Download (External Document)')} className="text-muted-foreground hover:text-foreground transition-colors">Free AI Tools List Download (EXTERNAL DOCUMENT)</a>
               </li>
               <li>
-                <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-cUahkn19i-quiz-maker-ai', 'Quiz Maker AI Tool (ChatGPT Version / External)')} className="text-muted-foreground hover:text-foreground transition-colors">Quiz Maker AI Tool (CHATGPT VERSION / EXTERNAL)</a>
+                <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-cUahkn19i-quiz-maker-ai', 'TRY THE CHATGPT PLUGIN FREE')} className="text-muted-foreground hover:text-foreground transition-colors">TRY THE CHATGPT PLUGIN FREE</a>
               </li>
               <li className="pt-2">
                 <Button variant="outline" size="sm" className="w-full" onClick={handleExternalLink('https://www.coursera.org/google-certificates/data-analytics-certificate?action=enroll&gwg_campaign_id=null&gwg_exp=null&utm_campaign=sou--google__med--hpp__cam--2025-gwg-brand__geo--US__con--join-one-million-gcc-grads__ter--null&utm_medium=institutions&utm_source=google', 'Free Google AI Certificate Program (External Site)')}>
@@ -96,8 +96,8 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="pt-2">
-                <Button variant="outline" size="sm" className="w-full" onClick={handleExternalLink('https://chatgpt.com/g/g-cUahkn19i-quiz-maker-ai', 'Quiz Maker AI Tool (ChatGPT Version / External)')}>
-                  QUIZ MAKER AI TOOL (CHATGPT VERSION / EXTERNAL)
+                <Button variant="outline" size="sm" className="w-full" onClick={handleExternalLink('https://chatgpt.com/g/g-cUahkn19i-quiz-maker-ai', 'TRY THE CHATGPT PLUGIN FREE')}>
+                  TRY THE CHATGPT PLUGIN FREE
                 </Button>
               </li>
             </ul>

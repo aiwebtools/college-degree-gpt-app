@@ -66,8 +66,8 @@ const Navbar: React.FC = () => {
               <Button size="sm" className="rounded-full px-6 bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
                 USE COLLEGE DEGREE GPT (IN-SITE VERSION)
               </Button>
-              <Button size="sm" variant="outline" className="rounded-full px-6" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
-                CHATGPT VERSION / EXTERNAL
+              <Button size="sm" variant="outline" className="rounded-full px-6" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}>
+                TRY THE CHATGPT PLUGIN FREE
               </Button>
             </div>
             <Button
@@ -93,8 +93,8 @@ const Navbar: React.FC = () => {
             <p className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-sm leading-relaxed">
               <strong>Not accredited. For self-learning and self-empowerment only.</strong> The AI chat, lessons, and degree simulations do not award degrees, college credits, or official qualifications.
             </p>
-            <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'College Degree GPT ChatGPT Version (External)')}>
-              CHATGPT VERSION / EXTERNAL
+            <Button size="sm" variant="outline" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight" onClick={handleExternalLink('https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt', 'TRY THE CHATGPT PLUGIN FREE')}>
+              TRY THE CHATGPT PLUGIN FREE
             </Button>
             <ChatGptRetirementNotice compact />
             <Button
@@ -111,10 +111,10 @@ const Navbar: React.FC = () => {
               <Home className="h-5 w-5" />
               AiWebTools Home (EXTERNAL SITE)
             </a>
-            <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-6730d59e8e648190be4221e319aad5cd-learn-any-course-gpt', 'Learn Any Course GPT (ChatGPT Version / External)')}
+            <a href="#" onClick={handleExternalLink('https://chatgpt.com/g/g-6730d59e8e648190be4221e319aad5cd-learn-any-course-gpt', 'TRY THE CHATGPT PLUGIN FREE')}
               className="flex items-center gap-3 py-3 px-4 text-sm font-medium rounded-lg border-2 border-green-200 bg-gradient-to-r from-green-50 to-green-100 text-green-800 hover:from-green-100 hover:to-green-200 hover:shadow-lg hover:shadow-green-200/50 transition-all duration-300 transform hover:scale-105 glow-green">
               <BookOpen className="h-5 w-5" />
-              Learn Any Course GPT (CHATGPT VERSION / EXTERNAL)
+              TRY THE CHATGPT PLUGIN FREE
             </a>
             <a href="#" onClick={handleExternalLink('https://learnanyskillgpt.lovable.app/', 'Learn Any Skill GPT (External Site)')}
               className="flex items-center gap-3 py-3 px-4 text-sm font-medium rounded-lg border-2 border-purple-200 bg-gradient-to-r from-purple-50 to-purple-100 text-purple-800 hover:from-purple-100 hover:to-purple-200 hover:shadow-lg hover:shadow-purple-200/50 transition-all duration-300 transform hover:scale-105 glow-purple">

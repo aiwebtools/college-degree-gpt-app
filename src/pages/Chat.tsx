@@ -43,7 +43,7 @@ type Thread = { id: string; title: string; updated_at: string };
 const CHATGPT_VERSION_URL = "https://chatgpt.com/g/g-zF3j9G3Wd-college-degree-gpt";
 
 const CREDIT_FALLBACK_COPY =
-  "Sorry, community credits have run out for today. Please try the ChatGPT version of College Degree GPT while credits refresh.";
+  "Sorry, community credits have run out for today. Please try the free ChatGPT plugin for College Degree GPT while credits refresh.";
 
 const isCreditFallbackError = (message: string) => {
   const normalized = message.toLowerCase();
@@ -527,7 +527,7 @@ function ChatWindow({
   }, [lessonVoice.stop, lessonVoice.begin]);
 
   const openChatGptVersion = () => {
-    createTimePortalEffect(CHATGPT_VERSION_URL, "College Degree GPT ChatGPT Version (External)");
+    createTimePortalEffect(CHATGPT_VERSION_URL, "TRY THE CHATGPT PLUGIN FREE");
   };
 
   // ---- Export helpers: take the whole class with you ----
@@ -632,8 +632,8 @@ function ChatWindow({
           <button type="button" onClick={() => void copyAll()} className={toolBtn} aria-label="Copy whole class">
             <Copy className="h-3.5 w-3.5" /> <span className="truncate max-w-full">Copy all</span>
           </button>
-          <button type="button" onClick={openChatGptVersion} className={toolBtn} aria-label="Open ChatGPT version">
-            <ExternalLink className="h-3.5 w-3.5" /> <span className="break-words text-center leading-tight"><span className="sm:hidden">CHATGPT version</span><span className="hidden sm:inline">CHATGPT VERSION / EXTERNAL</span></span>
+          <button type="button" onClick={openChatGptVersion} className={toolBtn} aria-label="TRY THE CHATGPT PLUGIN FREE">
+            <ExternalLink className="h-3.5 w-3.5" /> <span className="break-words text-center leading-tight">TRY THE CHATGPT PLUGIN FREE</span>
           </button>
         </div>
       </div>}
@@ -678,7 +678,7 @@ function ChatWindow({
                     onClick={openChatGptVersion}
                     className="rounded-full bg-red-500 hover:bg-red-600 text-white"
                   >
-                    <ExternalLink className="h-4 w-4 mr-2" /> Open College Degree GPT (CHATGPT VERSION / EXTERNAL)
+                    <ExternalLink className="h-4 w-4 mr-2" /> TRY THE CHATGPT PLUGIN FREE
                   </Button>
                 </div>
               ) : (
