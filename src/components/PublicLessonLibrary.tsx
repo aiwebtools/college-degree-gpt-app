@@ -15,7 +15,7 @@ export default function PublicLessonLibrary() {
         <AccordionTrigger className="gap-3 text-left text-sm hover:no-underline">
           <span className="flex min-w-0 items-center gap-3">
             <BookOpen className="h-5 w-5 shrink-0 text-primary" />
-            <span>Free Degree &amp; Course PDFs</span>
+            <span>Free Degree &amp; Course PDFs ({publicLessons.length})</span>
           </span>
         </AccordionTrigger>
         <AccordionContent className="space-y-4">
@@ -34,7 +34,7 @@ export default function PublicLessonLibrary() {
             <ul className="space-y-3">
               {results.map((lesson) => (
                 <li key={lesson.id} className="space-y-2 border-b border-border pb-3">
-                  <p className="text-xs text-primary">{lesson.kind} · {lesson.subject} · Free PDF</p>
+                  <p className="text-xs text-primary">{lesson.kind} · Free PDF</p>
                   <h3 className="break-words font-semibold">{lesson.title}</h3>
                   <p className="break-words text-sm text-muted-foreground">{lesson.description}</p>
                   <CourseDownloadButton lesson={lesson} />

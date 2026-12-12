@@ -69,9 +69,9 @@ export default function CourseDownloadButton({ lesson }: { lesson: PublicLesson 
   return (
     <>
       <Button asChild variant="outline" size="sm" className="h-auto min-h-11 max-w-full whitespace-normal text-left">
-        <a href={lesson.pdfPath} download onClick={handleDownloadClick}>
+        <a href={lesson.pdfPath} download onClick={handleDownloadClick} aria-label={`Download ${lesson.title} PDF`}>
           <Download className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
-          Download {lesson.title} PDF
+          Download PDF
         </a>
       </Button>
 

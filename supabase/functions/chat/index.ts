@@ -1,3 +1,4 @@
+import { lessonContext } from "../_shared/lessonContext.ts";
 import { convertToModelMessages, streamText, stepCountIs, tool, type UIMessage } from "npm:ai";
 import { createOpenAI } from "npm:@ai-sdk/openai";
 import { z } from "npm:zod";
@@ -24,7 +25,7 @@ const YOUTUBE_SYSTEM_NOTE =
 const IMAGE_SYSTEM_NOTE =
   "\n\nIMAGE TOOL: When your instructions call for a DALL-E image (course cover, end-of-segment recap image, degree completion cert), call the tool `generate_image` with a vivid descriptive prompt. Do not describe the image in text — actually call the tool so the user sees it.";
 const READABILITY_NOTE =
-  "\n\nLESSON PRESENTATION: Keep all teaching requirements above intact. Write clear, coherent explanations in short paragraphs with blank lines between them. Use descriptive markdown headings, spaced bullet lists, and one worked example at a time. Explain unfamiliar terms before using them. End each teaching segment with a brief recap and one relevant check-for-understanding question. Avoid walls of text, excessive emoji, and repeating the same explanation. Do not shorten or omit required course content; organize it into readable lesson segments.";
+  "\n\nLESSON PRESENTATION: Keep all teaching requirements above intact. Write clear, coherent explanations in short paragraphs with blank lines between them. Use descriptive markdown headings, spaced bullet lists, and one worked example at a time. Explain unfamiliar terms before using them. End each teaching segment with a brief recap and one relevant check-for-understanding question. Avoid walls of text, excessive emoji, and repeating the same explanation. Do not shorten or omit required course content; organize it into readable lesson segments.\n\nSTART: Never assume a degree, institution or subject from examples. For a greeting or ambiguous opening ask what subject or degree the learner wants and, for a degree, which college. No sample list, outline or image until they choose. Ask only for missing details. Keep the required confirmations in order. Answer specific standalone questions directly. This is non-accredited self-study. Never claim live research or verification when no search tool is available; use clickable YouTube search links rather than inventing video IDs.\n\nGRAPHS: When requested or useful, draw the graph in a fenced svg code block starting with <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 360\">. Use a white background rect, dark legible text, accurate values, axes, units, and simple colored paths or bars. No scripts, external resources, CSS or foreignObject. Explain the graph briefly outside the block.";
 
 const getErrorStatus = (error: unknown) => {
   if (!error || typeof error !== "object") return undefined;
@@ -81,51 +82,20 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const rawMessages: UIMessage[] = Array.isArray(body?.messages) ? body.messages : [];
 
-    // Base64 lesson images and long transcripts blow past the model's context window.
-    // Strip image payloads out of history and keep only the most recent turns.
-    const MAX_HISTORY_MESSAGES = 24;
-    const MAX_TEXT_CHARS = 6000;
-
-    const sanitize = (msg: any) => {
-      const parts = Array.isArray(msg?.parts) ? msg.parts : [];
-      const cleaned = parts
-        .map((part: any) => {
-          if (part?.type === "text" && typeof part.text === "string") {
-            return part.text.length > MAX_TEXT_CHARS
-              ? { ...part, text: `${part.text.slice(0, MAX_TEXT_CHARS)}\n\n[…earlier lesson text trimmed…]` }
-              : part;
-          }
-          if (typeof part?.type === "string" && part.type.startsWith("tool-")) {
-            const output = part.output ?? part.result;
-            if (output && typeof output === "object" && (output as any).dataUrl) {
-              return {
-                ...part,
-                output: { generated: true, prompt: String((output as any).prompt ?? "").slice(0, 300) },
-                result: undefined,
-              };
-            }
-            return part;
-          }
-          if (part?.type === "reasoning") return null;
-          return part;
-        })
-        .filter(Boolean);
-      return { ...msg, parts: cleaned.length ? cleaned : [{ type: "text", text: "" }] };
-    };
-
-    const trimmed = rawMessages.slice(-MAX_HISTORY_MESSAGES);
-    const messages: UIMessage[] = trimmed.map(sanitize) as UIMessage[];
+    const messages = lessonContext(rawMessages) as UIMessage[];
 
     const modelMessages = await convertToModelMessages(messages);
 
     const createBionicStreamResponse = () => {
+      if (!bionicBaseUrl || !bionicApiKey) throw new Error("Backup unavailable");
       const bionic = createOpenAI({
-        baseURL: bionicBaseUrl!,
-        apiKey: bionicApiKey!,
+        baseURL: bionicBaseUrl,
+        apiKey: bionicApiKey,
       });
       const bionicResult = streamText({
         model: bionic.chat(bionicModel),
-        system: SYSTEM_PROMPT + YOUTUBE_SYSTEM_NOTE + READABILITY_NOTE,
+        system: SYSTEM_PROMPT + YOUTUBE_SYSTEM_NOTE + READABILITY_NOTE +
+          "\nVISUALS: This text channel renders fenced svg blocks as images. Instead of DALL-E, draw an original relevant SVG illustration for each requested image, cover and lesson recap using the graph format above. Use simple shapes and paths. Do not just describe the image or claim photo generation.",
         messages: modelMessages,
         stopWhen: stepCountIs(10),
       });

@@ -32,3 +32,9 @@ describe('public lesson search', () => {
     expect(matches[0].pdfPath).toBe('/downloads/law/oxford-ba-law-course-3-roman-private-law.pdf');
   });
 });
+test('all 47 uploaded simulations have distinct downloadable PDFs', () => {
+  const degrees = publicLessons.filter(item => item.kind === 'Degree');
+  expect(degrees).toHaveLength(47);
+  expect(new Set(degrees.map(item => item.pdfPath))).toHaveLength(47);
+  expect(searchPublicLessons(degrees, 'business administration').map(item => item.subject)).toEqual(['Business Administration']);
+});

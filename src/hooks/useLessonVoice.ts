@@ -1,102 +1,126 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "sonner";
-import { takeSpeechChunks } from "@/lib/lessonSpeech";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { toast } from 'sonner';
+import { takeSpeechChunks } from '@/lib/lessonSpeech';
 
-/** Device speech is independent of AI accounts, credits, and network requests. */
 export function useLessonVoice() {
-  const supported = typeof window !== "undefined" && "speechSynthesis" in window;
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const current = useRef<{ id: string; consumed: number; finished: boolean } | null>(null);
-  const queue = useRef<string[]>([]);
-  const utterance = useRef<SpeechSynthesisUtterance | null>(null);
-  const generation = useRef(0);
-  const pumpRef = useRef<() => void>(() => {});
+  const native = window.speechSynthesis;
+  const supported = Boolean(native || window.AudioContext);
+  const [activeId,setActiveId] = useState<string|null>(null);
+  const current = useRef<{id:string; consumed:number; finished:boolean; queue:string[]}|null>(null);
+  const audio = useRef<AudioContext|null>(null);
+  const source = useRef<AudioBufferSourceNode|null>(null);
+  const speech = useRef<SpeechSynthesisUtterance|null>(null);
+  const timer = useRef<number>();
+  const busy = useRef(false);
+  const offline = useRef(false);
+  const pumpRef = useRef<()=>void>(()=>{});
 
-  const stop = useCallback(() => {
-    generation.current++;
-    current.current = null;
-    queue.current = [];
-    utterance.current = null;
-    if (supported) window.speechSynthesis.cancel();
+  const stop = useCallback(()=>{
+    current.current=null;
+    window.clearTimeout(timer.current);
+    source.current?.stop();
+    source.current=null;
+    speech.current=null;
+    native?.cancel();
+    busy.current=false;
     setActiveId(null);
-  }, [supported]);
+  },[native]);
 
-  const pump = useCallback(() => {
-    if (!supported || utterance.current || !current.current) return;
-    const text = queue.current.shift();
-    if (!text) {
-      if (current.current.finished) {
-        current.current = null;
-        setActiveId(null);
-      }
+  const unlock = useCallback(()=>{
+    if (window.AudioContext) {
+      audio.current ??= new AudioContext();
+      void audio.current.resume().catch(()=>{});
+    }
+    native?.getVoices();
+    if(native?.paused) native.resume();
+  },[native]);
+
+  pumpRef.current=()=>{
+    const state=current.current;
+    if(!state || busy.current) return;
+    const text=state.queue.shift();
+    if(!text){
+      if(state.finished){current.current=null;setActiveId(null);}
       return;
     }
-    const token = generation.current;
-    const speech = new SpeechSynthesisUtterance(text);
-    const voices = window.speechSynthesis.getVoices().filter((voice) => /^en\b/i.test(voice.lang));
-    speech.voice = voices.find((voice) => voice.localService && /natural|samantha|daniel|alex|aria|guy/i.test(voice.name))
-      ?? voices.find((voice) => voice.localService) ?? voices[0] ?? null;
-    speech.lang = speech.voice?.lang ?? "en-US";
-    speech.rate = 0.96;
-    speech.pitch = 1;
-    speech.onend = () => {
-      if (token !== generation.current) return;
-      utterance.current = null;
+    busy.current=true;
+    const next=()=>{
+      if(current.current!==state) return;
+      busy.current=false;
+      source.current=null;
+      speech.current=null;
+      window.clearTimeout(timer.current);
       pumpRef.current();
     };
-    speech.onerror = (event) => {
-      if (token !== generation.current || event.error === "interrupted" || event.error === "canceled") return;
-      stop();
-      toast.error("Your device couldn't play this voice. Check sound settings, then tap Play again.");
+    const fallback=async()=>{
+      if(current.current!==state) return;
+      offline.current=true;
+      speech.current=null;
+      window.clearTimeout(timer.current);
+      native?.cancel();
+      try {
+        const ctx=audio.current;
+        if(!ctx || ctx.state!=='running') throw new Error('Audio locked');
+        const {synthesize}=await import('@/lib/offlineSpeech');
+        if(current.current!==state) return;
+        const decoded=await ctx.decodeAudioData(synthesize(text));
+        if(current.current!==state) return;
+        const node=ctx.createBufferSource();
+        node.buffer=decoded;
+        node.connect(ctx.destination);
+        node.onended=next;
+        source.current=node;
+        node.start();
+      }catch{
+        if(current.current!==state) return;
+        stop();
+        toast.error('Voice could not start. Check sound permissions and tap Play again.');
+      }
     };
-    utterance.current = speech;
-    window.speechSynthesis.speak(speech);
-  }, [supported, stop]);
-  pumpRef.current = pump;
-
-  const append = useCallback((id: string, text: string, finished: boolean) => {
-    const state = current.current;
-    if (!state || state.id !== id) return;
-    const result = takeSpeechChunks(text.slice(state.consumed), finished);
-    state.consumed += result.consumed;
-    state.finished = finished;
-    queue.current.push(...result.chunks);
+    if(!native || offline.current || !window.SpeechSynthesisUtterance) return void fallback();
+    const line=new SpeechSynthesisUtterance(text);
+    speech.current=line;
+    const voices=native.getVoices().filter(v=>/^en\b/i.test(v.lang));
+    line.voice=voices.find(v=>v.localService && /natural|samantha|daniel|alex|aria|guy/i.test(v.name)) ?? voices.find(v=>v.localService) ?? voices[0] ?? null;
+    line.lang=line.voice?.lang ?? 'en-US';
+    line.rate=0.96;
+    const retry=()=>{if(speech.current===line) void fallback();};
+    line.onstart=()=>{
+      if(speech.current!==line) return;
+      window.clearTimeout(timer.current);
+      timer.current=window.setTimeout(retry,10000+text.length*160);
+    };
+    line.onend=()=>{if(speech.current===line) next();};
+    line.onerror=retry;
+    timer.current=window.setTimeout(retry,1800);
+    try {native.speak(line);} catch {retry();}
+  };
+  const append=useCallback((id:string,text:string,finished:boolean)=>{
+    const state=current.current;
+    if(!state || state.id!==id) return;
+    const result=takeSpeechChunks(text.slice(state.consumed),finished);
+    state.consumed+=result.consumed;
+    state.finished=finished;
+    state.queue.push(...result.chunks);
     pumpRef.current();
-  }, []);
-
-  const begin = useCallback((id: string, text: string, finished: boolean) => {
+  },[]);
+  const begin=useCallback((id:string,text:string,finished:boolean)=>{
     stop();
-    if (!supported) {
-      toast.error("Free voice playback isn't supported in this browser. Try Chrome or Safari.");
-      return;
-    }
-    current.current = { id, consumed: 0, finished: false };
+    unlock();
+    current.current={id,consumed:0,finished:false,queue:[]};
     setActiveId(id);
-    append(id, text, finished);
-  }, [supported, stop, append]);
-
-  // Invoked from the Send/toggle gesture so mobile browsers permit later speech.
-  const unlock = useCallback(() => {
-    if (!supported) return;
-    window.speechSynthesis.getVoices();
-    const silent = new SpeechSynthesisUtterance(" ");
-    silent.volume = 0;
-    window.speechSynthesis.speak(silent);
-  }, [supported]);
-
-  useEffect(() => {
-    if (!supported) return;
-    const warmVoices = () => { window.speechSynthesis.getVoices(); };
-    warmVoices();
-    window.speechSynthesis.addEventListener("voiceschanged", warmVoices);
-    const hide = () => { if (document.hidden) stop(); };
-    document.addEventListener("visibilitychange", hide);
-    return () => {
-      window.speechSynthesis.removeEventListener("voiceschanged", warmVoices);
-      document.removeEventListener("visibilitychange", hide);
+    append(id,text,finished);
+  },[stop,unlock,append]);
+  useEffect(()=>{
+    native?.getVoices();
+    const hide=()=>{if(document.hidden)stop();};
+    document.addEventListener('visibilitychange',hide);
+    return ()=>{
+      document.removeEventListener('visibilitychange',hide);
       stop();
+      void audio.current?.close();
+      audio.current=null;
     };
-  }, [supported, stop]);
-
-  return { supported, activeId, begin, append, stop, unlock };
+  },[native,stop]);
+  return {supported,activeId,begin,append,stop,unlock};
 }

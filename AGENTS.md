@@ -8,3 +8,6 @@
 - Open `/chat` as a new conversation and restore saved lessons only through explicit thread selection; cancel stale history reads to prevent cross-thread flashes.
 - Keep the original teaching prompt verbatim and append presentation guidance separately; this preserves the owner's operating instructions.
 - Route every catalog course PDF through the shared course-download button so acknowledgement and pacing stay consistent; keep the separate open-source prompt download outside that course-only flow.
+- Use the same bounded text context on the client and in chat so whole-class exports stay complete without sending artwork to the model.
+- Render model SVG as sanitized image data only, never live markup, so Bionic can illustrate lessons without an image API.
+- Keep the meSpeak encoding patch when updating speech dependencies because its legacy comment bytes break the preview loader.

@@ -1,3 +1,4 @@
+import { lessonVisual } from "@/lib/lessonVisual";
 import { memo } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -7,6 +8,17 @@ import { Button } from "@/components/ui/button";
 import { createTimePortalEffect } from "@/utils/timeEffects";
 
 const markdownComponents: Components = {
+  pre: ({ node, children }) => {
+    const code = node?.children[0];
+    if (code?.type === 'element' && String(code.properties.className).includes('language-svg')) {
+      const content = code.children[0];
+      const source = content?.type === 'text' ? content.value : '';
+      const image = lessonVisual(source);
+      if (image) return <img src={image} className="w-full rounded-lg border border-border" alt="Professor’s lesson illustration" />;
+      return <p className="text-muted-foreground text-sm">Preparing illustration…</p>;
+    }
+    return <pre>{children}</pre>;
+  },
   a: ({ node: _node, href, children, ...props }) => (
     <a {...props} href={href} target="_blank" rel="noopener noreferrer"
       className="text-primary underline break-words"
@@ -45,12 +57,12 @@ export const LessonMessage = memo(function LessonMessage({ message, speaking, co
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
       <GraduationCap className="h-4 w-4 text-primary" />
       <span className="font-semibold">Professor</span>
-      {text && <Button type="button" size="icon" variant="ghost" className="h-9 w-9 text-primary"
+      {text && <Button type="button" size="sm" variant="outline" className="h-9 text-primary"
         disabled={!voiceSupported}
         aria-label={speaking ? "Stop voice" : "Play professor voice"}
         title={voiceSupported ? (speaking ? "Stop reading" : "Read aloud · free device voice") : "Device voice unavailable in this browser"}
         onClick={() => onSpeak(message.id, text)}>
-        {speaking ? <Square /> : <Play />}
+        {speaking ? <><Square /> Stop</> : <><Play /> Listen</>}
       </Button>}
       {speaking && <span role="status">Reading aloud</span>}
     </div>

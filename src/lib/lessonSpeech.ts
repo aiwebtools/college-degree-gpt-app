@@ -24,7 +24,7 @@ export function takeSpeechChunks(text: string, finished: boolean) {
     if (fenceOpen) continue;
     const sentenceEnd = /[.!?]/.test(text[i]) && /\s/.test(text[i + 1] ?? "");
     const paragraphEnd = text[i] === "\n";
-    const chunkEnd = i - consumed >= 260 && /\s/.test(text[i]);
+    const chunkEnd = i - consumed >= 135 && /\s/.test(text[i]);
     if (sentenceEnd || paragraphEnd || chunkEnd) {
       const chunk = cleanForSpeech(text.slice(consumed, i + 1));
       if (chunk) chunks.push(chunk);

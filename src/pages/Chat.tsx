@@ -1,3 +1,5 @@
+import { lessonContext } from "../../supabase/functions/_shared/lessonContext";
+import { lessonVisual } from "@/lib/lessonVisual";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useChat } from "@ai-sdk/react";
@@ -207,13 +209,6 @@ export default function Chat() {
         noindex
       />
       <h1 className="sr-only">College Degree GPT — Free AI Professor Virtual Classroom</h1>
-      {/* Magical background */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl animate-pulse" />
-        <div className="absolute top-1/2 -right-32 h-96 w-96 rounded-full bg-red-500/10 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-        <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
-      </div>
-
       {/* Mobile backdrop */}
       {sidebarOpen && (
         <div
@@ -251,7 +246,7 @@ export default function Chat() {
           </Button>
         </div>
         <div className="flex-1 overflow-y-auto px-2 pb-2 space-y-1">
-          {threads.map((t) => (
+          {threads.filter(t => t.title !== "New conversation").map((t) => (
             <div
               key={t.id}
               className={`group flex items-center gap-1 rounded-md px-2 py-3 md:py-2 text-sm cursor-pointer hover:bg-accent ${
@@ -342,12 +337,6 @@ const QUICK_ACTIONS = [
   "Explain that more simply",
 ];
 
-const STARTERS = [
-  "I want a Bachelor of Computer Science based on MIT",
-  "Teach me a Business Administration degree from Harvard",
-  "Psychology degree based on Stanford",
-];
-
 function ChatWindow({
   threadId,
   userId,
@@ -362,7 +351,7 @@ function ChatWindow({
   const [input, setInput] = useState("");
   const voice = useVoiceInput((t) => setInput((cur) => (cur.trim() ? `${cur.trim()} ${t}` : t)));
   const lessonVoice = useLessonVoice();
-  const [autoRead, setAutoRead] = useState(true);
+  const [autoRead, setAutoRead] = useState(() => localStorage.getItem("professor-voice") !== "off");
   const readNextReplyRef = useRef(false);
   const autoReadIdRef = useRef<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -378,6 +367,7 @@ function ChatWindow({
   const transport = useMemo(
     () => new DefaultChatTransport({
       api: `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/chat`,
+      prepareSendMessagesRequest: ({ messages, id }) => ({ body: { id, messages: lessonContext(messages) } }),
       headers: {
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
         apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
@@ -546,7 +536,13 @@ function ChatWindow({
       const texts: string[] = [];
       const images: string[] = [];
       for (const p of m.parts as any[]) {
-        if (p?.type === "text" && p.text) texts.push(p.text);
+        if (p?.type === "text" && p.text) {
+          texts.push(m.role === 'user' ? p.text : p.text.replace(/```svg\s*([\s\S]*?)```/gi, (_: string, svg: string) => {
+            const image = lessonVisual(svg);
+            if (image) images.push(image);
+            return '[Lesson illustration]';
+          }));
+        }
         if (typeof p?.type === "string" && p.type.startsWith("tool-")) {
           const out = p.output ?? p.result;
           if (out?.dataUrl) images.push(out.dataUrl);
@@ -579,14 +575,14 @@ function ChatWindow({
       .join("\n\n---\n\n");
 
   const escapeHtml = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   const buildHtml = () => {
     const body = exportItems()
       .map(
         (i) => `<section class="${i.role === "You" ? "you" : "prof"}"><h2>${escapeHtml(i.role)}</h2><div class="t">${escapeHtml(i.text)
           .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')}</div>${i.images
-          .map((src) => `<img src="${src}" alt="Lesson image"/>`)
+          .map((src) => `<img src="${escapeHtml(src)}" alt="Lesson image"/>`)
           .join("")}</section>`,
       )
       .join("");
@@ -622,7 +618,7 @@ function ChatWindow({
 
   return (
     <>
-      <div className="shrink-0 border-b border-border bg-card/70 backdrop-blur">
+      {messages.length > 0 && <div className="shrink-0 border-b border-border bg-card/70 backdrop-blur">
         <div className="max-w-3xl mx-auto grid grid-cols-5 gap-1.5 sm:flex sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2">
           <button type="button" onClick={downloadHtml} className={toolBtn} aria-label="Download full class with images">
             <Download className="h-3.5 w-3.5" /> <span className="truncate max-w-full"><span className="sm:hidden">Download</span><span className="hidden sm:inline">Download class</span></span>
@@ -640,45 +636,29 @@ function ChatWindow({
             <ExternalLink className="h-3.5 w-3.5" /> <span className="break-words text-center leading-tight"><span className="sm:hidden">CHATGPT version</span><span className="hidden sm:inline">CHATGPT VERSION / EXTERNAL</span></span>
           </button>
         </div>
-      </div>
+      </div>}
       <div
         ref={scrollRef}
         onScroll={onScroll}
+        onLoadCapture={() => { if (atBottom) scrollToBottom('auto'); }}
         className="relative flex-1 overflow-y-auto overflow-x-hidden overscroll-contain [-webkit-overflow-scrolling:touch]"
       >
         <div className="max-w-3xl mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-5 sm:space-y-6 w-full">
           {messages.length === 0 && (
-            <div className="text-center py-10 sm:py-16 space-y-3">
-              <div className="mx-auto h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center animate-pulse">
-                <Sparkles className="h-8 w-8 text-primary" />
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold">Ready for class, Master?</h2>
-              <p className="text-muted-foreground max-w-md mx-auto px-2 text-sm sm:text-base">
-                Tap a starter below or say hi. I'll ask what degree you want and what college to
-                base it on, then teach the entire program lesson by lesson.
-              </p>
-              <div className="flex flex-col gap-2 pt-2 max-w-md mx-auto">
-                {STARTERS.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => void send(s)}
-                    className="text-left text-sm rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 active:scale-[0.99] transition px-4 py-3"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
+            <div className="text-center flex flex-col items-center justify-center min-h-[45dvh] gap-4">
+              <GraduationCap className="h-14 w-14 text-primary" strokeWidth={1.5} />
+              <div className="text-sm font-semibold text-primary">College Degree GPT</div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-balance">What would you like to learn?</h2>
+              <p className="text-muted-foreground max-w-sm text-sm sm:text-base text-balance">Choose a subject, or tell me the degree and college you’d like to study.</p>
             </div>
           )}
 
-          {messages.map((message) => (
-            <LessonMessage key={message.id} message={message}
+          {useMemo(() => messages.map((message) => (            <LessonMessage key={message.id} message={message}
               speaking={lessonVoice.activeId === message.id}
               copied={copiedId === message.id}
               voiceSupported={lessonVoice.supported}
               onSpeak={speakMessage} onCopy={copyMessage} />
-          ))}
+          )), [messages, lessonVoice.activeId, lessonVoice.supported, copiedId, speakMessage, copyMessage])}
 
           {isLoading && messages[messages.length - 1]?.role === "user" && (
             <div className="text-muted-foreground text-sm italic flex items-center gap-2">
@@ -733,16 +713,21 @@ function ChatWindow({
               aria-label="Read replies aloud automatically"
               title="Free device voice · no AI credits"
               onClick={() => {
-                setAutoRead((previous) => !previous);
+                setAutoRead(!autoRead);
+                localStorage.setItem("professor-voice", autoRead ? "off" : "on");
                 readNextReplyRef.current = false;
                 if (autoRead) lessonVoice.stop();
-                else lessonVoice.unlock();
+                else {
+                  lessonVoice.unlock();
+                  if (latestMessage?.role === 'assistant' && latestAssistantText) lessonVoice.begin(latestMessage.id, latestAssistantText, !isLoading);
+                  else readNextReplyRef.current = isLoading;
+                }
               }}>
               {autoRead ? <Volume2 /> : <VolumeX />} Voice {autoRead ? "on" : "off"} · free
             </Button>
           </div>
           {/* One-tap quick actions — no typing needed on phone */}
-          <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {messages.length >= 3 && <div className="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {QUICK_ACTIONS.map((q) => (
               <button
                 key={q}
@@ -754,19 +739,20 @@ function ChatWindow({
                 {q}
               </button>
             ))}
-          </div>
+          </div>}
           <div className="flex gap-2 items-end">
             <textarea
               ref={textareaRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type YES to begin, or ask anything…"
+              aria-label="Message your professor"
+              placeholder="Ask your professor…"
               rows={1}
               enterKeyHint="send"
               inputMode="text"
               className="flex-1 min-w-0 resize-none rounded-2xl border border-input bg-background px-4 py-3 text-base leading-snug min-h-[48px] max-h-40 outline-none focus-visible:ring-2 focus-visible:ring-ring placeholder:text-muted-foreground"
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
                   void submit();
                 }
@@ -776,7 +762,7 @@ function ChatWindow({
               type="button"
               size="icon"
               variant={voice.state === "recording" ? "destructive" : "outline"}
-              onClick={voice.toggle}
+              onClick={() => { readNextReplyRef.current = false; lessonVoice.stop(); void voice.toggle(); }}
               disabled={voice.state === "transcribing"}
               aria-label={voice.state === "recording" ? "Stop recording" : "Speak your message"}
               title={voice.state === "recording" ? "Tap to stop" : "Talk to your professor"}

@@ -1,3 +1,5 @@
+import { degreePdfs } from "./degreePdfs";
+
 export interface PublicLesson {
   id: string;
   title: string;
@@ -10,6 +12,15 @@ export interface PublicLesson {
 
 // Add only owner-approved, public PDF files. Student chat histories stay private.
 export const publicLessons: PublicLesson[] = [
+  ...degreePdfs.map(([subject, degree, keywords, pdf]): PublicLesson => ({
+    id: pdf.original_filename.slice(0, -4).toLowerCase(),
+    subject,
+    kind: 'Degree',
+    title: `${subject} (${degree})`,
+    description: `Non-accredited self-study simulation · ${(pdf.size / 1e6).toFixed(1)} MB`,
+    tags: ['free college', 'AWT', 'self learning', keywords],
+    pdfPath: pdf.url,
+  })),
   {
     id: 'oxford-law-103-roman-private-law',
     title: 'Course 3: A Roman Introduction to Private Law (LAW-103 Equivalent)',
