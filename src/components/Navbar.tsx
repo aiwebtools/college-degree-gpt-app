@@ -4,10 +4,20 @@ import { useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import GlassMorphism from './ui/GlassMorphism';
 import { Button } from '@/components/ui/button';
-import { Menu, X, ExternalLink, Home, BookOpen, Wrench, MessageCircle, MoreHorizontal, Download } from 'lucide-react';
+import { X, ExternalLink, Home, BookOpen, Wrench, MessageCircle, MoreHorizontal, Download } from 'lucide-react';
 import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/timeEffects';
 import PublicLessonLibrary from './PublicLessonLibrary';
 import ChatGptRetirementNotice from './ChatGptRetirementNotice';
+
+// Mortarboard silhouette used for the menu toggle.
+const GradCapIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+    <polygon points="12,3.2 22.5,8.4 12,13.6 1.5,8.4" fill="currentColor" />
+    <path d="M6.2 10.9v4.6c0 1.9 2.6 3.2 5.8 3.2s5.8-1.3 5.8-3.2v-4.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M19.6 9.6v5.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    <circle cx="19.6" cy="16.4" r="1.5" fill="currentColor" />
+  </svg>
+);
 
 const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -79,7 +89,7 @@ const Navbar: React.FC = () => {
               aria-expanded={mobileMenuOpen}
               aria-controls="navigation-menu"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6 text-gray-900 dark:text-white" /> : <Menu className="h-6 w-6 text-gray-900 dark:text-white" />}
+              {mobileMenuOpen ? <X className="h-6 w-6 text-gray-900 dark:text-white" /> : <GradCapIcon className="h-6 w-6 text-gray-900 dark:text-white" />}
             </Button>
           </div>
         </div>
