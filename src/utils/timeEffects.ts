@@ -24,6 +24,8 @@ const buildShapes = () => {
 const launchLiberationConfetti = () => {
   const shapes = buildShapes();
   const base = {
+    zIndex: 10000,
+    disableForReducedMotion: true,
     particleCount: 60,
     spread: 90,
     startVelocity: 55,
@@ -44,6 +46,8 @@ const launchLiberationConfetti = () => {
   }, 400);
   setTimeout(() => {
     confetti({
+      zIndex: 10000,
+      disableForReducedMotion: true,
       particleCount: 200,
       spread: 180,
       startVelocity: 45,
@@ -57,6 +61,8 @@ const launchLiberationConfetti = () => {
 };
 
 const startPortalVisualsAndSound = (buttonText?: string) => {
+  // Start playback in the original click gesture, before focus can leave this tab.
+  void createPortalSounds(buttonText);
   addTimePortalStyles();
 
   const overlay = document.createElement('div');
@@ -74,7 +80,6 @@ const startPortalVisualsAndSound = (buttonText?: string) => {
   document.body.style.filter = 'hue-rotate(0deg) saturate(1.5) brightness(1.2)';
   document.body.style.animation = 'time-warp 2.3s ease-in-out';
 
-  createPortalSounds(buttonText);
   launchLiberationConfetti();
 
   return overlay;
@@ -87,25 +92,25 @@ const cleanupPortal = (overlay: HTMLElement) => {
 };
 
 export const createTimePortalEffect = (destinationUrl: string, buttonText?: string) => {
-  let opened = false;
-  try {
-    const a = document.createElement('a');
-    a.href = destinationUrl;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    opened = true;
-  } catch {
-    opened = false;
-  }
-
   const overlay = startPortalVisualsAndSound(buttonText);
+  let popup: Window | null = null;
+  try {
+    // Reserve a tab during the click, but show the effects before loading its destination.
+    popup = window.open('about:blank', '_blank');
+    if (popup) popup.opener = null;
+  } catch {
+    popup = null;
+  }
 
   setTimeout(() => {
     cleanupPortal(overlay);
-    if (!opened) window.location.href = destinationUrl;
+    if (popup && !popup.closed) {
+      try {
+        popup.location.href = destinationUrl;
+        return;
+      } catch { /* Use this tab if the browser refuses access to the reserved tab. */ }
+    }
+    window.location.href = destinationUrl;
   }, 2300);
 };
 

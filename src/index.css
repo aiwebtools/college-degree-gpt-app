@@ -77,6 +77,76 @@
 }
 
 @layer components {
+  .menu-toggle.menu-toggle {
+    min-width: 7rem;
+    color: hsl(var(--foreground));
+    background: linear-gradient(135deg, hsl(var(--night-core)), hsl(var(--secondary)));
+    border: 2px solid hsl(var(--primary-glow));
+    box-shadow: 0 0 16px hsl(var(--primary) / 0.45), inset 0 1px 0 hsl(var(--foreground) / 0.25);
+  }
+
+  .menu-toggle.menu-toggle svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  @media (max-width: 374px) {
+    .menu-toggle.menu-toggle { min-width: 6.5rem; padding-inline: 0.5rem; }
+    .menu-toggle.menu-toggle svg { width: 1.5rem; height: 1.5rem; }
+    .menu-toggle.menu-toggle span { font-size: 0.75rem; letter-spacing: 0.08em; }
+  }
+
+  .premium-menu {
+    background: linear-gradient(145deg, hsl(var(--night-core)), hsl(var(--background)), hsl(var(--aurora) / 0.12));
+    box-shadow: 0 24px 60px hsl(var(--night-core) / 0.55), inset 0 1px 0 hsl(var(--primary-glow) / 0.25);
+    scrollbar-color: hsl(var(--primary)) hsl(var(--secondary));
+  }
+
+  .premium-menu :is(button, a) {
+    border: 2px solid hsl(var(--primary-glow) / 0.85);
+    border-radius: 0.85rem;
+    color: hsl(var(--foreground));
+    background: linear-gradient(130deg, hsl(var(--secondary)), hsl(var(--night-core)));
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.28), inset 0 1px 0 hsl(var(--foreground) / 0.12);
+    transition: box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .premium-menu > :is(button, a), .premium-menu [data-state] > h3 > button {
+    min-height: 3.25rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .premium-menu :is(button, a):hover,
+  .premium-menu :is(button, a):focus-visible {
+    border-color: hsl(var(--foreground));
+    background: linear-gradient(130deg, hsl(var(--primary) / 0.3), hsl(var(--secondary)));
+    box-shadow: 0 0 20px hsl(var(--primary-glow) / 0.45), inset 0 1px 0 hsl(var(--foreground) / 0.2);
+    transform: none;
+  }
+
+  .welcome-video-dialog {
+    width: min(38rem, calc(100% - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    border: 2px solid hsl(var(--primary-glow) / 0.65);
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, hsl(var(--background)), hsl(var(--night-core)));
+    box-shadow: 0 0 55px hsl(var(--primary) / 0.3);
+  }
+
+  .welcome-video-frame {
+    display: block;
+    width: 100%;
+    height: min(52dvh, 32rem);
+    object-fit: contain;
+    background: hsl(var(--night-core));
+    border-radius: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .premium-menu :is(button, a) { transition: none; }
+  }
+
   .ui-glow {
     position: relative;
     isolation: isolate;

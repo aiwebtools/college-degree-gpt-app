@@ -81,22 +81,22 @@ const Navbar: React.FC = () => {
               </Button>
             </div>
             <Button
-              variant="ghost"
-              size="icon"
-              className="shrink-0"
+              variant="outline"
+              className="menu-toggle h-14 shrink-0 gap-2 rounded-xl px-3 sm:px-5"
               onClick={toggleMobileMenu}
-              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileMenuOpen ? 'Close MENU' : 'Open MENU'}
               aria-expanded={mobileMenuOpen}
               aria-controls="navigation-menu"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6 text-gray-900 dark:text-white" /> : <GradCapIcon className="h-6 w-6 text-gray-900 dark:text-white" />}
+              {mobileMenuOpen ? <X className="h-7 w-7" /> : <GradCapIcon className="h-8 w-8" />}
+              <span className="text-sm font-extrabold tracking-widest">MENU</span>
             </Button>
           </div>
         </div>
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <nav id="navigation-menu" aria-label="Tools and free learning resources" className="max-h-[calc(100dvh-12rem)] overflow-y-auto overscroll-contain rounded-b-lg border-t border-border bg-background px-4 pt-3 pb-4 space-y-3 text-foreground">
+          <nav id="navigation-menu" aria-label="Tools and free learning resources" className="premium-menu max-h-[calc(100dvh-10rem)] overflow-y-auto overscroll-contain rounded-b-xl border-t border-primary/40 px-4 pt-5 pb-6 space-y-4 text-foreground">
             <Button size="sm" className="w-full h-12 rounded-full text-xs sm:text-sm whitespace-normal leading-tight bg-red-500 hover:bg-red-600 text-white" onClick={handleInternalChat}>
               USE COLLEGE DEGREE GPT (IN-SITE VERSION)
             </Button>

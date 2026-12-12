@@ -9,7 +9,7 @@ import { createTimePortalEffect, createInternalPortalEffect } from '@/utils/time
 import PromptDownloadButton from './PromptDownloadButton';
 import ChatGptRetirementNotice from './ChatGptRetirementNotice';
 
-const Hero: React.FC = () => {
+const Hero: React.FC<{ welcomeOpen?: boolean }> = ({ welcomeOpen = false }) => {
   // Set video playing to true by default
   const [videoPlaying, setVideoPlaying] = useState(true);
   const navigate = useNavigate();
@@ -124,14 +124,14 @@ const Hero: React.FC = () => {
           <GlassMorphism className="p-2 md:p-4 overflow-hidden rounded-2xl bg-black/50 border border-red-500/20">
             <div className="relative rounded-xl overflow-hidden bg-slate-900 aspect-video w-full">
               {/* Always render the iframe since videoPlaying is true by default */}
-              <iframe 
+              {!welcomeOpen && <iframe 
                 src="https://www.youtube.com/embed/VkD_dX8kPy0?autoplay=1&mute=0&loop=1&playlist=VkD_dX8kPy0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3"
                 className="w-full h-full aspect-video"
                 title="College Degree GPT Tutorial - Free AI Education Tools"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                 allowFullScreen
-              ></iframe>
+              ></iframe>}
             </div>
           </GlassMorphism>
         </AnimatedSection>

@@ -29,6 +29,9 @@
 - [x] Add free device voice playback and optional reading as replies arrive; verify cancellation and long lessons.
 - [x] Verified Bionic can draw SVG illustrations; no dedicated image model identified in its catalog.
 ## Current delivery
+- [x] Enlarge and label the cap MENU button; give expanded-menu actions distinct premium glowing borders. Verified at 1280px, 472px and 320px.
+- [x] Verify link sounds, confetti and portal cleanup across shared navigation paths. Tested menu external links, prompt link, internal learning link and blocked-popup fallback.
+- [x] Add and verify the uploaded welcome video, dismissal and unmuted-playback fallback. Confirmed automatic unmuted playback when permitted and tap-to-play when blocked.
 - [x] Add shared glowing buttons and richer visual depth; verified desktop, 320px/390px phones, navigation, and reduced-motion behavior.
 - [x] Index and verify 47 uploaded simulations first.
 - [x] Check voice, fresh chat, context and lesson visuals with Bionic.

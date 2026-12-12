@@ -46,6 +46,14 @@ export const addTimePortalStyles = () => {
       50% { filter: hue-rotate(180deg) saturate(2) brightness(1.5); }
       100% { filter: hue-rotate(360deg) saturate(1) brightness(1); }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none !important; filter: none !important; }
+      .time-portal-overlay * { animation: none !important; }
+      .time-portal-overlay .portal-flash,
+      .time-portal-overlay .explosion-particle,
+      .time-portal-overlay .lightning-bolt { display: none; }
+    }
   `;
   document.head.appendChild(style);
 };

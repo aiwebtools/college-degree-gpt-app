@@ -1,5 +1,9 @@
 # Project rules
 
+- Use the existing dialog for the welcome video, request unmuted playback with an explicit user-tap fallback, and defer the homepage tutorial until dismissal to avoid overlapping audio.
+- Scope expanded-menu luminous borders to the navigation container so PDF and accordion controls retain the same unmistakable action boundaries without altering other screens.
+- Start shared portal audio inside the click gesture and reserve an opener-free tab before delayed navigation; keep confetti above the overlay and fall back to same-tab navigation when popups are blocked.
+
 - Keep button glow and glass depth in shared UI styles with semantic color tokens; use interaction-only motion and honor reduced-motion preferences to avoid slowing lesson playback.
 
 - Keep non-accreditation and self-learning notices visible across navigation, homepage sections, sign-in, chat, and every catalog entry; degree simulations must never imply institutional enrollment or awarded qualifications.

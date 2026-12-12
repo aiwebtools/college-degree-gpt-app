@@ -1,5 +1,5 @@
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
@@ -9,8 +9,10 @@ import CTA from '@/components/CTA';
 import Footer from '@/components/Footer';
 import SEOHelpers from '@/components/SEOHelpers';
 import PageMeta from '@/components/PageMeta';
+import WelcomeVideo from '@/components/WelcomeVideo';
 
 const Index = () => {
+  const [welcomeOpen, setWelcomeOpen] = useState(true);
   // Ensure smooth scrolling for anchor links
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
@@ -46,8 +48,9 @@ const Index = () => {
       />
       <SEOHelpers />
       <Navbar />
+      <WelcomeVideo open={welcomeOpen} onDismiss={() => setWelcomeOpen(false)} />
       <main className="rebellion-theme">
-        <Hero />
+        <Hero welcomeOpen={welcomeOpen} />
         <HowItWorks />
         <FreeCollegeClasses />
         <CTA />
