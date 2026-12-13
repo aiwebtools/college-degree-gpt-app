@@ -36,3 +36,8 @@
 - [x] Index and verify 47 uploaded simulations first.
 - [x] Check voice, fresh chat, context and lesson visuals with Bionic.
 - [x] Reinforce non-accredited self-learning and self-empowerment notices across the website; verified desktop, 320px/390px phones, sign-in, and signed-in chat.
+
+# Additional owner-shared Drive degrees
+- [ ] Reconcile both complete Drive folder inventories, validate every distinct PDF, and publish CDN pointers.
+- [ ] Add every missing PDF to the existing searchable catalog without duplicate files.
+- [ ] Verify catalog completeness, desktop/mobile search, and real downloads.

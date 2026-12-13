@@ -19,3 +19,6 @@
 - Use the same bounded text context on the client and in chat so whole-class exports stay complete without sending artwork to the model.
 - Render model SVG as sanitized image data only, never live markup, so Bionic can illustrate lessons without an image API.
 - Keep the meSpeak encoding patch when updating speech dependencies because its legacy comment bytes break the preview loader.
+
+- Import owner-approved Drive degrees with the server-side import script, validate file checksums, and stage CDN pointers outside the repo until completion; never expose connector credentials to visitors.
+- Keep the complete Drive source inventory and content checksums alongside the static degree catalog so duplicate files are accounted for and distinct editions stay searchable.
