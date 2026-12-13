@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import { publicLessons, searchPublicLessons } from './publicLessons';
+import { driveDegreeFiles } from './driveDegrees';
+import driveDegreeInventory from './driveDegreeInventory.json';
+import { degreePdfs } from './degreePdfs';
 
 const lessons = [
   { id: 'business', title: 'Business Administration', subject: 'Business', kind: 'Degree', description: 'AI-generated lessons for self-learning', tags: ['management', 'finance'], pdfPath: '/lessons/business.pdf' },
@@ -32,9 +35,42 @@ describe('public lesson search', () => {
     expect(matches[0].pdfPath).toBe('/downloads/law/oxford-ba-law-course-3-roman-private-law.pdf');
   });
 });
-test('all 47 uploaded simulations have distinct downloadable PDFs', () => {
-  const degrees = publicLessons.filter(item => item.kind === 'Degree');
-  expect(degrees).toHaveLength(47);
-  expect(new Set(degrees.map(item => item.pdfPath))).toHaveLength(47);
-  expect(searchPublicLessons(degrees, 'business administration').map(item => item.subject)).toEqual(['Business Administration']);
+test('the original 47 uploaded simulations remain available', () => {
+  for (const [, , , pdf] of degreePdfs) {
+    expect(publicLessons.filter(item => item.pdfPath === pdf.url)).toHaveLength(1);
+  }
+});
+
+test('every PDF in both owner-shared Drive folders appears exactly once by content', () => {
+  const pdfSources = driveDegreeInventory.filter((file) => file.mimeType === 'application/pdf');
+  expect(pdfSources).toHaveLength(434);
+  expect(driveDegreeFiles).toHaveLength(392);
+  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(392);
+  for (const file of pdfSources) {
+    const matches = driveDegreeFiles.filter((degree) => degree.checksum === file.md5Checksum);
+    expect(matches).toHaveLength(1);
+    expect(matches[0].sourceIds).toContain(file.id);
+    expect(publicLessons.filter((lesson) => lesson.pdfPath === matches[0].pdf.url)).toHaveLength(1);
+  }
+});
+
+test('all Word sources have a downloadable PDF counterpart', () => {
+  const documents = driveDegreeInventory.filter((file) => file.name.endsWith('.docx'));
+  expect(documents).toHaveLength(6);
+  for (const document of documents) {
+    expect(driveDegreeInventory.some((file) => file.name === document.name.replace(/\.docx$/, '.pdf'))).toBe(true);
+  }
+});
+
+test('distinct editions, institution references, and new subjects are searchable', () => {
+  expect(searchPublicLessons(publicLessons, 'actuarial science')).toHaveLength(2);
+  expect(searchPublicLessons(publicLessons, 'actuarial fully taught')).toHaveLength(1);
+  expect(searchPublicLessons(publicLessons, 'library science UIUC')).toHaveLength(1);
+  expect(searchPublicLessons(publicLessons, 'accounting').map((lesson) => lesson.title).sort()).toEqual(['Accounting BBA — Fully taught self-study edition', 'Accounting — Final self-study edition']);
+  expect(searchPublicLessons(publicLessons, 'business administration MBA')).toHaveLength(1);
+  expect(searchPublicLessons(publicLessons, 'veterinary medicine')).toHaveLength(1);
+  for (const file of driveDegreeFiles) {
+    expect(searchPublicLessons(publicLessons, file.title).map((lesson) => lesson.id)).toContain(file.id);
+    expect(file.pages).toBeGreaterThan(0);
+  }
 });

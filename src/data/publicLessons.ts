@@ -1,4 +1,5 @@
 import { degreePdfs } from "./degreePdfs";
+import { driveDegreeLessons } from "./driveDegrees";
 
 export interface PublicLesson {
   id: string;
@@ -20,7 +21,8 @@ export const publicLessons: PublicLesson[] = [
     description: `Non-accredited self-study simulation · ${(pdf.size / 1e6).toFixed(1)} MB`,
     tags: ['free college', 'AWT', 'self learning', keywords],
     pdfPath: pdf.url,
-  })),
+  })).filter((lesson) => !driveDegreeLessons.some((drive) => drive.pdfPath === lesson.pdfPath)),
+  ...driveDegreeLessons,
   {
     id: 'oxford-law-103-roman-private-law',
     title: 'Course 3: A Roman Introduction to Private Law (LAW-103 Equivalent)',

@@ -42,8 +42,13 @@ def import_one(item):
         if old['size'] == len(data):
             old_file = out / ('existing-' + old['original_filename'])
             if not old_file.exists():
-                with urllib.request.urlopen('https://college-degree-gpt.lovable.app' + old['url'], timeout=120) as response:
-                    old_file.write_bytes(response.read())
+                try:
+                    with urllib.request.urlopen('https://college-degree-gpt.lovable.app' + old['url'], timeout=120) as response:
+                        old_file.write_bytes(response.read())
+                except urllib.error.HTTPError:
+                    # The published access gate may require a browser session.
+                    # Keep the validated Drive PDF; reconcile the existing checksum in-browser.
+                    continue
             if hashlib.md5(old_file.read_bytes()).hexdigest() == digest:
                 old_match = old['url']
                 break

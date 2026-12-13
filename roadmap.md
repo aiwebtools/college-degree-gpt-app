@@ -38,6 +38,6 @@
 - [x] Reinforce non-accredited self-learning and self-empowerment notices across the website; verified desktop, 320px/390px phones, sign-in, and signed-in chat.
 
 # Additional owner-shared Drive degrees
-- [ ] Reconcile both complete Drive folder inventories, validate every distinct PDF, and publish CDN pointers.
-- [ ] Add every missing PDF to the existing searchable catalog without duplicate files.
-- [ ] Verify catalog completeness, desktop/mobile search, and real downloads.
+- [x] Reconcile all 440 Drive source files: 434 PDF copies map to 392 validated distinct PDFs; six Word files have PDF counterparts.
+- [x] Add 390 missing PDFs and reuse two existing matches; preserve all original downloads, with 439 total catalog entries.
+- [x] Verify every source checksum and searchable title; desktop/mobile catalog checks and three real PDF downloads passed.
