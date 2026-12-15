@@ -41,11 +41,11 @@ test('the original 47 uploaded simulations remain available', () => {
   }
 });
 
-test('every PDF in both owner-shared Drive folders appears exactly once by content', () => {
-  const pdfSources = driveDegreeInventory.filter((file) => file.mimeType === 'application/pdf');
-  expect(pdfSources).toHaveLength(434);
-  expect(driveDegreeFiles).toHaveLength(392);
-  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(392);
+test('every degree PDF in both owner-shared Drive folders appears exactly once by content', () => {
+  const pdfSources = driveDegreeInventory.filter((file) => file.mimeType === 'application/pdf' && !file.name.includes('PB Cover Wrap'));
+  expect(pdfSources).toHaveLength(916);
+  expect(driveDegreeFiles).toHaveLength(513);
+  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(513);
   for (const file of pdfSources) {
     const matches = driveDegreeFiles.filter((degree) => degree.checksum === file.md5Checksum);
     expect(matches).toHaveLength(1);
@@ -56,10 +56,19 @@ test('every PDF in both owner-shared Drive folders appears exactly once by conte
 
 test('all Word sources have a downloadable PDF counterpart', () => {
   const documents = driveDegreeInventory.filter((file) => file.name.endsWith('.docx'));
-  expect(documents).toHaveLength(6);
+  expect(documents).toHaveLength(18);
   for (const document of documents) {
-    expect(driveDegreeInventory.some((file) => file.name === document.name.replace(/\.docx$/, '.pdf'))).toBe(true);
+    const pdfName = document.name.replace(/Kindle DOCX — Upload/, 'Print Interior — Upload').replace(/\.docx$/, '.pdf');
+    expect(driveDegreeInventory.some((file) => file.name === pdfName)).toBe(true);
   }
+});
+
+test('new degrees are searchable and publishing covers are not listed as lessons', () => {
+  for (const query of ['customhouse', 'gemology BCU', 'cannabis LSSU', 'human computer interaction', 'screenwriting USC']) {
+    expect(searchPublicLessons(publicLessons, query).length).toBeGreaterThan(0);
+  }
+  expect(driveDegreeFiles.some((file) => file.sourceName.includes('PB Cover Wrap'))).toBe(false);
+  expect(publicLessons).toHaveLength(560);
 });
 
 test('distinct editions, institution references, and new subjects are searchable', () => {

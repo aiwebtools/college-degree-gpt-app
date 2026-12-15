@@ -41,3 +41,8 @@
 - [x] Reconcile all 440 Drive source files: 434 PDF copies map to 392 validated distinct PDFs; six Word files have PDF counterparts.
 - [x] Add 390 missing PDFs and reuse two existing matches; preserve all original downloads, with 439 total catalog entries.
 - [x] Verify every source checksum and searchable title; desktop/mobile catalog checks and three real PDF downloads passed.
+
+# December 15 Drive refresh
+- [ ] Validate and import the 123 new distinct degree PDFs from both approved folders.
+- [ ] Refresh all source IDs without duplicating identical content or removing existing downloads.
+- [ ] Verify complete indexing, desktop/mobile search, and new PDF downloads.
