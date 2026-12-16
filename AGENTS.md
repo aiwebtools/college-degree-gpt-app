@@ -22,3 +22,4 @@
 
 - Import owner-approved Drive degrees with the server-side import script, validate file checksums, and stage CDN pointers outside the repo until completion; never expose connector credentials to visitors.
 - Keep the complete Drive source inventory and content checksums alongside the static degree catalog so duplicate files are accounted for and distinct editions stay searchable.
+- Traverse approved degree subfolders and exclude publishing covers and records from lesson listings; these are not self-study lessons.

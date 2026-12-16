@@ -43,9 +43,9 @@ test('the original 47 uploaded simulations remain available', () => {
 
 test('every degree PDF in both owner-shared Drive folders appears exactly once by content', () => {
   const pdfSources = driveDegreeInventory.filter((file) => file.mimeType === 'application/pdf' && !file.name.includes('PB Cover Wrap'));
-  expect(pdfSources).toHaveLength(916);
-  expect(driveDegreeFiles).toHaveLength(513);
-  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(513);
+  expect(pdfSources).toHaveLength(945);
+  expect(driveDegreeFiles).toHaveLength(543);
+  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(543);
   for (const file of pdfSources) {
     const matches = driveDegreeFiles.filter((degree) => degree.checksum === file.md5Checksum);
     expect(matches).toHaveLength(1);
@@ -55,10 +55,10 @@ test('every degree PDF in both owner-shared Drive folders appears exactly once b
 });
 
 test('all Word sources have a downloadable PDF counterpart', () => {
-  const documents = driveDegreeInventory.filter((file) => file.name.endsWith('.docx'));
-  expect(documents).toHaveLength(18);
+  const documents = driveDegreeInventory.filter((file) => file.mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  expect(documents).toHaveLength(38);
   for (const document of documents) {
-    const pdfName = document.name.replace(/Kindle DOCX — Upload/, 'Print Interior — Upload').replace(/\.docx$/, '.pdf');
+    const pdfName = document.name.replace(/Kindle DOCX — Upload/, 'Print Interior — Upload').replace(/\.docx$/, '.pdf').replace('(DOCX)', '(PDF)');
     expect(driveDegreeInventory.some((file) => file.name === pdfName)).toBe(true);
   }
 });
@@ -68,7 +68,7 @@ test('new degrees are searchable and publishing covers are not listed as lessons
     expect(searchPublicLessons(publicLessons, query).length).toBeGreaterThan(0);
   }
   expect(driveDegreeFiles.some((file) => file.sourceName.includes('PB Cover Wrap'))).toBe(false);
-  expect(publicLessons).toHaveLength(560);
+  expect(publicLessons).toHaveLength(590);
 });
 
 test('distinct editions, institution references, and new subjects are searchable', () => {
@@ -76,7 +76,7 @@ test('distinct editions, institution references, and new subjects are searchable
   expect(searchPublicLessons(publicLessons, 'actuarial fully taught')).toHaveLength(1);
   expect(searchPublicLessons(publicLessons, 'library science UIUC')).toHaveLength(1);
   expect(searchPublicLessons(publicLessons, 'accounting').map((lesson) => lesson.title).sort()).toEqual(['Accounting BBA — Fully taught self-study edition', 'Accounting — Final self-study edition']);
-  expect(searchPublicLessons(publicLessons, 'business administration MBA')).toHaveLength(1);
+  expect(searchPublicLessons(publicLessons, 'business administration MBA')).toHaveLength(2);
   expect(searchPublicLessons(publicLessons, 'veterinary medicine')).toHaveLength(1);
   for (const file of driveDegreeFiles) {
     expect(searchPublicLessons(publicLessons, file.title).map((lesson) => lesson.id)).toContain(file.id);

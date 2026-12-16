@@ -43,6 +43,7 @@
 - [x] Verify every source checksum and searchable title; desktop/mobile catalog checks and three real PDF downloads passed.
 
 # December 15 Drive refresh
-- [ ] Validate and import the 123 new distinct degree PDFs from both approved folders.
-- [ ] Refresh all source IDs without duplicating identical content or removing existing downloads.
-- [ ] Verify complete indexing, desktop/mobile search, and new PDF downloads.
+- [x] Validate and import 151 new distinct degree PDFs, including four subfolders and additions present at the December 16 refresh; 590 total catalog entries.
+- [x] Refresh all source IDs without duplicating identical content or removing existing downloads; keep book covers and publishing records outside the lesson catalog.
+- [x] Verify complete indexing, desktop/mobile search, and a real new PDF download; 13 tests passed and the downloaded first page was visually checked.
+- Toy Design has only a Markdown source in the checked folders; a finished PDF is needed before it can join the PDF selection.
