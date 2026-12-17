@@ -47,3 +47,7 @@
 - [x] Refresh all source IDs without duplicating identical content or removing existing downloads; keep book covers and publishing records outside the lesson catalog.
 - [x] Verify complete indexing, desktop/mobile search, and a real new PDF download; 13 tests passed and the downloaded first page was visually checked.
 - Toy Design has only a Markdown source in the checked folders; a finished PDF is needed before it can join the PDF selection.
+
+# December 17 Drive refresh
+- [x] Validate and add 193 new distinct degree PDFs without duplicate content; 783 total catalog entries.
+- [x] Reconcile both approved folders and their four subfolders; 1,138 lesson PDF sources and 54 Word counterparts are accounted for. All 25 app tests and six real desktop/phone downloads passed; three downloaded covers were visually checked without clipping or unreadable text.

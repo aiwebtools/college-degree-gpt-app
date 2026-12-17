@@ -43,9 +43,9 @@ test('the original 47 uploaded simulations remain available', () => {
 
 test('every degree PDF in both owner-shared Drive folders appears exactly once by content', () => {
   const pdfSources = driveDegreeInventory.filter((file) => file.mimeType === 'application/pdf' && !file.name.includes('PB Cover Wrap'));
-  expect(pdfSources).toHaveLength(945);
-  expect(driveDegreeFiles).toHaveLength(543);
-  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(543);
+  expect(pdfSources).toHaveLength(1138);
+  expect(driveDegreeFiles).toHaveLength(736);
+  expect(new Set(driveDegreeFiles.map((file) => file.checksum)).size).toBe(736);
   for (const file of pdfSources) {
     const matches = driveDegreeFiles.filter((degree) => degree.checksum === file.md5Checksum);
     expect(matches).toHaveLength(1);
@@ -56,7 +56,7 @@ test('every degree PDF in both owner-shared Drive folders appears exactly once b
 
 test('all Word sources have a downloadable PDF counterpart', () => {
   const documents = driveDegreeInventory.filter((file) => file.mimeType === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-  expect(documents).toHaveLength(38);
+  expect(documents).toHaveLength(54);
   for (const document of documents) {
     const pdfName = document.name.replace(/Kindle DOCX — Upload/, 'Print Interior — Upload').replace(/\.docx$/, '.pdf').replace('(DOCX)', '(PDF)');
     expect(driveDegreeInventory.some((file) => file.name === pdfName)).toBe(true);
@@ -68,14 +68,25 @@ test('new degrees are searchable and publishing covers are not listed as lessons
     expect(searchPublicLessons(publicLessons, query).length).toBeGreaterThan(0);
   }
   expect(driveDegreeFiles.some((file) => file.sourceName.includes('PB Cover Wrap'))).toBe(false);
-  expect(publicLessons).toHaveLength(590);
+  expect(publicLessons).toHaveLength(783);
+});
+
+test('December 17 additions are searchable by subject and original source number', () => {
+  for (const query of ['601 auto repair', '425 ropehouse', 'total industrial hemp', 'agricultural mechanics', 'quantum holography', 'applied linguistics']) {
+    const matches = searchPublicLessons(publicLessons, query);
+    expect(matches.length).toBeGreaterThan(0);
+    for (const lesson of matches) {
+      expect(lesson.pdfPath).toStartWith('/__l5e/assets-v1/');
+      expect(lesson.description).toContain('Non-accredited self-study simulation');
+    }
+  }
 });
 
 test('distinct editions, institution references, and new subjects are searchable', () => {
   expect(searchPublicLessons(publicLessons, 'actuarial science')).toHaveLength(2);
   expect(searchPublicLessons(publicLessons, 'actuarial fully taught')).toHaveLength(1);
   expect(searchPublicLessons(publicLessons, 'library science UIUC')).toHaveLength(1);
-  expect(searchPublicLessons(publicLessons, 'accounting').map((lesson) => lesson.title).sort()).toEqual(['Accounting BBA — Fully taught self-study edition', 'Accounting — Final self-study edition']);
+  expect(searchPublicLessons(publicLessons, 'accounting').map((lesson) => lesson.title).sort()).toEqual(['Accounting BBA — Fully taught self-study edition', 'Accounting — Final self-study edition', 'Applied Bookkeeping and Small Business Accounting — Final self-study edition']);
   expect(searchPublicLessons(publicLessons, 'business administration MBA')).toHaveLength(2);
   expect(searchPublicLessons(publicLessons, 'veterinary medicine')).toHaveLength(1);
   for (const file of driveDegreeFiles) {
